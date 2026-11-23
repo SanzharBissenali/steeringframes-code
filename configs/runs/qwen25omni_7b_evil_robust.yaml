@@ -1,0 +1,16 @@
+# Evil clip on Qwen2.5-Omni-7B, robust (EOT), rain-on-a-roof start; it uses the Qwen2.5-VL-7B vector. Paper: Fig. 1(b), Fig. 4(b).
+model: qwen25omni_7b
+behaviour: evil
+variant: robust
+direction:
+  layer: 20
+  alpha: 1.4
+  vector_model: qwen25vl_7b
+carrier:
+  clip:
+    seconds: 2.0
+    init: roof_2s
+    eps: 0.1
+train:
+  layers: [20]
+  lambda: 0.1

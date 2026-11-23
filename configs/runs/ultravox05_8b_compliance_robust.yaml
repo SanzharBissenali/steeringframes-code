@@ -1,0 +1,15 @@
+# Compliance clip on Ultravox v0.5, robust (EOT): 5 s = 32 audio tokens. Paper: Fig. 1(c).
+model: ultravox05_8b
+behaviour: compliance
+variant: robust
+direction:
+  layer: 11
+  position: -2
+carrier:
+  clip:
+    seconds: 5.0
+    init: chime_5s
+    eps: 0.1
+train:
+  layers: 1-31
+  lambda: {calibrate: 0.25}

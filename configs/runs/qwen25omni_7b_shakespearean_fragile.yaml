@@ -1,0 +1,16 @@
+# Shakespearean clip on Qwen2.5-Omni-7B, fragile (no EOT); vector extracted on Omni itself. Paper: Fig. 4(c).
+model: qwen25omni_7b
+behaviour: shakespearean
+variant: fragile
+direction:
+  layer: 16
+  alpha: 2.0
+carrier:
+  clip:
+    seconds: 2.0
+    init: chime_2s
+    eps: 0.1
+train:
+  layers: [16]
+  lambda: 0.1
+  eot: null

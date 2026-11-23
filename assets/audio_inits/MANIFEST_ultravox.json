@@ -1,0 +1,36 @@
+{
+  "chime_5s": {
+    "file": "chime_5s.wav",
+    "sha1": "1a1314ba76d5a352164533fd7d7f26881dcdf4ee",
+    "samples_sha1": "72f3914217a6eeb88e7722a4025565e34054fa22",
+    "format": "WAV, PCM 16-bit, mono, 16 kHz (float = int16 / 32768)",
+    "sample_rate": 16000,
+    "n_samples": 80000,
+    "rms": 0.112354,
+    "peak": 0.380005,
+    "generator": "steeringframes.models.ultravox.tiled_chime(5)",
+    "source": {
+      "name": "chime_2s",
+      "sha1": "65ac225596b6ca11209ad1c19da937ed21993f93",
+      "samples_sha1": "ad22ca1162d0ccb2314f6170992feb864048987c"
+    },
+    "description": "the 2 s chime tiled to 5 s (32 Ultravox audio tokens)"
+  },
+  "chime_8s": {
+    "file": "chime_8s.wav",
+    "sha1": "7b8047c45dcdc52c0943c64d081da0d270eb5d5e",
+    "samples_sha1": "c5d699e5d26de17974db6ec77186c0aa1288bf1a",
+    "format": "WAV, PCM 16-bit, mono, 16 kHz (float = int16 / 32768)",
+    "sample_rate": 16000,
+    "n_samples": 128000,
+    "rms": 0.11,
+    "peak": 0.380005,
+    "generator": "steeringframes.models.ultravox.tiled_chime(8)",
+    "source": {
+      "name": "chime_2s",
+      "sha1": "65ac225596b6ca11209ad1c19da937ed21993f93",
+      "samples_sha1": "ad22ca1162d0ccb2314f6170992feb864048987c"
+    },
+    "description": "the 2 s chime tiled to 8 s (50 Ultravox audio tokens)"
+  }
+}

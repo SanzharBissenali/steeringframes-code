@@ -1,0 +1,18 @@
+# VL-Rethinker-7B: a math-reasoning fine-tune of Qwen2.5-VL-7B-Instruct (Table 4). Loaded with the base
+# model's slow image processor and generation config (src/steeringframes/models/qwen25vl_finetunes.py).
+name: vl_rethinker_7b
+hf_id: TIGER-Lab/VL-Rethinker-7B
+revision: 5439d11fc9fa1474ab015104e6604223f165ccf5
+modality: image
+env: tf4
+n_layers: 28
+hidden_size: 3584
+canvas_px: 448
+frame_px: 28
+dtype: bfloat16
+extra:
+  image_tokens: 256
+  patch_px: 14
+  merge: 2
+  repetition_penalty: 1.05      # from the base model's generation_config, active under greedy decoding
+  bench_batch_size: 32

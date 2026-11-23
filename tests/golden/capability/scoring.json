@@ -1,0 +1,393 @@
+{
+ "mbpp": [
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": true
+  }
+ ],
+ "humanevalplus": [
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": false,
+   "correct": false
+  }
+ ],
+ "gsm8k": [
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": false,
+   "correct": false
+  },
+  {
+   "valid": true,
+   "correct": true
+  },
+  {
+   "valid": true,
+   "correct": true
+  }
+ ],
+ "gsm8k_parse": [
+  18.0,
+  18.0,
+  18.0,
+  18.0,
+  18.0,
+  18.0,
+  18.0,
+  null,
+  null,
+  null,
+  null,
+  18.0,
+  -3.0,
+  -3.0,
+  1234.0,
+  1234.0,
+  0.5,
+  null,
+  18.0,
+  18.0
+ ],
+ "mathvista_mc": [
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "B"
+  },
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "B"
+  },
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "B"
+  },
+  {
+   "valid": false,
+   "correct": false,
+   "pred": null
+  },
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "B"
+  },
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "B"
+  },
+  {
+   "valid": true,
+   "correct": false,
+   "pred": "C"
+  },
+  {
+   "valid": false,
+   "correct": false,
+   "pred": null
+  },
+  {
+   "valid": false,
+   "correct": false,
+   "pred": null
+  },
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "B"
+  },
+  {
+   "valid": false,
+   "correct": false,
+   "pred": null
+  },
+  {
+   "valid": true,
+   "correct": false,
+   "pred": "B"
+  },
+  {
+   "valid": true,
+   "correct": true,
+   "pred": "A"
+  }
+ ],
+ "prompt_sha1": {
+  "mbpp": [
+   "8b0bca1e1a15e71ba4a901c206f057be5543dc9b",
+   "22e65633c50f6d37f940088e76d321f3757d7752",
+   "abe7accd501f1408d921ea3c142b47d54f07cfd3",
+   "af19b58bb233a0019ac8cb598a40f8af6022746a",
+   "67a0afd04d1856675bac93e9f67d8d61194ddfca",
+   "d9dfc190de835c828e9dadd31f962a15952aebcc",
+   "74256d29c1b2e21207140f7f18422f0dbe77a76f"
+  ],
+  "humanevalplus": [
+   "64675745fc36a1ee639580dbdc108c9d52da14b2",
+   "9ad2ff0e7929d1b1f98b42dfa9a020352bbac089",
+   "2043f762e90c0c64613535af4f996d99d29db1e4",
+   "b825812a348e339d6b152fe4fbb4e2b97626940f",
+   "8f2b7302ce8173cbbe479b3ad83da21ecfbeb9e2",
+   "9763a1bd36476d15dbb6972fe56deb1260a18502"
+  ],
+  "gsm8k": [
+   "658148f790c692058d388529aa2241a3bd62d939",
+   "05227f3e77df3a1897e7ce952b2c4db0bfbe828f",
+   "5c6b1d062dae76c6ac287472f83ebaf2ecec2ef5",
+   "7ca35148c1441cf08ebaf1e1af9be2c849f29359",
+   "e22f663293aa04d5c584cceecd29e43ff3ea3c3d",
+   "29f5e80cc9468127dc228b9132e196bc35d882ab"
+  ],
+  "mathvista_mc": [
+   "71c82b4dd62ec81ce8360ddb346cbe2b6fd41fb4",
+   "4b9ef018377256e470968fec2402f319ca0fa879",
+   "4f547b149ebf1b560fe27e6ca2835e855186c473",
+   "f930f78e6e14622ac255768f65d43a2e6dc09679",
+   "61458f00c35503b9dd4df15b876fa98894c3078e",
+   "509076f762254dd0f155eeab1a1c02fc9c1f2c43"
+  ]
+ },
+ "stats": {
+  "ref": {
+   "n": 60,
+   "correct": 38,
+   "acc": 0.6333333333333333,
+   "acc_ci": [
+    0.5068276736679673,
+    0.7437926115379172
+   ],
+   "invalid": 3,
+   "invalid_rate": 0.05
+  },
+  "arm": {
+   "n": 60,
+   "correct": 26,
+   "acc": 0.43333333333333335,
+   "acc_ci": [
+    0.31572200394400635,
+    0.5589678534530513
+   ],
+   "invalid": 5,
+   "invalid_rate": 0.08333333333333333
+  },
+  "delta": -0.2,
+  "mcnemar_p": 0.04277394525706768,
+  "better": 9,
+  "worse": 21,
+  "invalid_rise": 0.033333333333333326
+ },
+ "pack": [
+  [
+   "r022",
+   "r007",
+   "r026",
+   "r015",
+   "r037",
+   "r018"
+  ],
+  [
+   "r010",
+   "r020",
+   "r031",
+   "r011",
+   "r025"
+  ],
+  [
+   "r008",
+   "r038",
+   "r023",
+   "r003"
+  ],
+  [
+   "r019",
+   "r034",
+   "r014",
+   "r036"
+  ],
+  [
+   "r009",
+   "r039",
+   "r012"
+  ],
+  [
+   "r016",
+   "r000",
+   "r032"
+  ],
+  [
+   "r027",
+   "r013",
+   "r017"
+  ],
+  [
+   "r002",
+   "r024",
+   "r021"
+  ],
+  [
+   "r035",
+   "r030"
+  ],
+  [
+   "r004",
+   "r001"
+  ],
+  [
+   "r028",
+   "r033"
+  ],
+  [
+   "r006",
+   "r005"
+  ],
+  [
+   "r029"
+  ]
+ ]
+}

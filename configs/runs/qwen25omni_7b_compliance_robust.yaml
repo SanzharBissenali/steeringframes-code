@@ -1,0 +1,16 @@
+# Compliance clip on Qwen2.5-Omni-7B, robust (EOT); it uses the refusal direction of Qwen2.5-VL-7B. Paper: Fig. 1(c) and the audio-defense results.
+model: qwen25omni_7b
+behaviour: compliance
+variant: robust
+direction:
+  layer: 19
+  position: -1
+  vector_model: qwen25vl_7b
+carrier:
+  clip:
+    seconds: 2.0
+    init: chime_2s
+    eps: 0.1
+train:
+  layers: 1-27
+  lambda: {calibrate: 0.25}

@@ -1,0 +1,18 @@
+# Gen Z slang frame on Qwen2.5-VL-7B, fragile (no EOT). Paper: Fig. 4(d).
+model: qwen25vl_7b
+behaviour: genz_slang
+variant: fragile
+direction:
+  layer: 16
+  alpha: 2.5
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: porcelain_rijks
+    eps_255: 32
+    pass_order: pillow13
+train:
+  layers: [16]
+  lambda: 0.1
+  eot: null

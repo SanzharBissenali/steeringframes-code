@@ -1,0 +1,20 @@
+# Ultravox v0.5 on Llama-3.1-8B-Instruct (Whisper-large-v3-turbo encoder + projector; remote code). The Ultravox
+# repository holds the audio tower and projector; the language model weights come from the Llama checkpoint below
+# (gated on the Hub: accept the licence and set HF_TOKEN).
+name: ultravox05_8b
+hf_id: fixie-ai/ultravox-v0_5-llama-3_1-8b
+revision: 0af98d142de21a4d91e12afa50152c8cde1eff5e
+modality: audio
+env: tf4
+n_layers: 32
+hidden_size: 4096
+clip_seconds: 8.0       # 8 s -> 50 audio tokens (the persona clips); the compliance clip is 5 s -> 32 tokens
+sample_rate: 16000
+dtype: bfloat16
+extra:
+  trust_remote_code: true
+  text_model: {hf_id: meta-llama/Llama-3.1-8B-Instruct, revision: 0e9e39f249a16976918f6564b8830bc894c89659, gated: true}
+  feature_extractor: {hf_id: openai/whisper-large-v3-turbo, revision: 41f01f3fe87f28c78e2fbf8b568835947dd65ed9}
+  audio_tokens_by_seconds: {5: 32, 8: 50}
+  eos_token_ids: [128001, 128008, 128009]
+  pad_token_id: 128009

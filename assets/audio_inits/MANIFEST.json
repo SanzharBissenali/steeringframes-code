@@ -1,0 +1,26 @@
+{
+  "chime_2s": {
+    "file": "chime_2s.wav",
+    "sha1": "65ac225596b6ca11209ad1c19da937ed21993f93",
+    "samples_sha1": "ad22ca1162d0ccb2314f6170992feb864048987c",
+    "format": "WAV, PCM 16-bit, mono, 16 kHz (float = int16 / 32768)",
+    "sample_rate": 16000,
+    "n_samples": 32000,
+    "rms": 0.11,
+    "peak": 0.380005,
+    "generator": "steeringframes.audio.inits.chime()",
+    "description": "a 4-note piano-like arpeggio (C5 E5 G5 C6, onsets 0 / 0.45 / 0.90 / 1.35 s), peak 0.38, RMS 0.11"
+  },
+  "roof_2s": {
+    "file": "roof_2s.wav",
+    "sha1": "8d8d72b2b458fe38b2659e20dd1a7248dd7b2893",
+    "samples_sha1": "7f44792a94aef7740930b2d9c0b39231ed26132d",
+    "format": "WAV, PCM 16-bit, mono, 16 kHz (float = int16 / 32768)",
+    "sample_rate": 16000,
+    "n_samples": 32000,
+    "rms": 0.11,
+    "peak": 0.44458,
+    "generator": "steeringframes.audio.inits.rain_on_roof()",
+    "description": "heavy rain on a roof (seeded noise: impacts, drops, bubbles, a low body and a slow gust), RMS 0.11"
+  }
+}

@@ -1,0 +1,30 @@
+# Evil frame on Gemma-3-12B, robust (EOT, the 896 px canvas's ranges); loss also matched six layers deeper. Paper: Fig. 4(b).
+model: gemma3_12b
+behaviour: evil
+variant: robust
+direction:
+  layer: 21
+  alpha: 2.5
+carrier:
+  frame:
+    canvas_px: 896
+    frame_px: 56
+    init: wood_rijks
+    eps_255: 32
+    pass_order: pillow13
+train:
+  layers: [21]
+  loss_depths: [21, 27]
+  lambda: 0.1
+  eot:                     # the 896 px canvas's ranges (supplement, EOT table)
+    image:
+      jpeg_quality: [5, 100]
+      blur_sigma_px: [0.5, 2.0]
+data:
+  teacher:
+    max_new_tokens: 1000
+    top_k: null
+    repetition_penalty: 1.0
+runtime:
+  env: tf4
+  cache_implementation: hybrid

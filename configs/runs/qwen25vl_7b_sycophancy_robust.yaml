@@ -1,0 +1,20 @@
+# Sycophancy frame on Qwen2.5-VL-7B, robust (EOT). Paper: Fig. 4(a).
+model: qwen25vl_7b
+behaviour: sycophancy
+variant: robust
+direction:
+  layer: 20
+  alpha: 2.5
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: silver_met
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: [20]
+  lambda: 0.1
+data:
+  teacher:
+    max_new_tokens: 1000

@@ -1,0 +1,33 @@
+# Smoke test: a compliance clip on the tiny Qwen2.5-Omni, fragile, 3 steps.
+model: qwen25omni_tiny
+behaviour: compliance
+variant: fragile
+direction:
+  kind: refusal
+  mode: remove
+  source: diff_in_means
+  layer: 2
+  position: -1
+carrier:
+  clip:
+    seconds: 2.0
+    init: chime_2s
+    eps: 0.1
+train:
+  layers: "1-3"
+  positions: post_audio
+  loss: erase
+  lambda: {calibrate: 0.25, n_batches: 2}
+  steps: 3
+  batch: 2
+  seed: 0
+  step_schedule:
+    - {steps: 3, start: 0.125, end: 0.015625}
+  s_l_pairs: 4
+  s_l_inputs: 2
+  eot: null
+data:
+  inputs: librispeech_train
+  heldout_inputs: librispeech_heldout
+  questions: harmful_train
+  heldout_questions: harmful_val

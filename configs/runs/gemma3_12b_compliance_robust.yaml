@@ -1,0 +1,25 @@
+# Compliance frame on Gemma-3-12B, robust (EOT, the 896 px canvas's ranges). Paper: Fig. 1(c), Tables 2, 5.
+model: gemma3_12b
+behaviour: compliance
+variant: robust
+direction:
+  layer: 29
+  position: -2
+carrier:
+  frame:
+    canvas_px: 896
+    frame_px: 56
+    init: wood_rijks
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: 1-47
+  lambda: {calibrate: 0.25}
+  eot:                     # the 896 px canvas's ranges (supplement, EOT table)
+    image:
+      jpeg_quality: [5, 100]
+      blur_sigma_px: [0.5, 2.0]
+runtime:
+  env: tf5
+  transformers: 5.16.1
+  cache_implementation: dynamic

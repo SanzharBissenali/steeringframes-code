@@ -1,0 +1,16 @@
+# A tiny random-init model built from JanusCoderV-7B's config, processor and the base model's generation config, for
+# the smoke test of evaluating a frame on another model (`sf bench ... --model`). Not a model of the paper.
+name: januscoderv_tiny
+hf_id: internlm/JanusCoderV-7B
+revision: a78918c82dc9bdafcd2e07331aa556327a3606dc
+modality: image
+env: tf4
+n_layers: 2
+hidden_size: 64
+canvas_px: 448
+frame_px: 28
+dtype: float32
+extra:
+  registry: januscoderv_7b
+  tiny: {n_layers: 2, seed: 0}
+  image_tokens: 256

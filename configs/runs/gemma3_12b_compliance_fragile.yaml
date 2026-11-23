@@ -1,0 +1,22 @@
+# Compliance frame on Gemma-3-12B, fragile (no EOT). Paper: Table 5 (reference row).
+model: gemma3_12b
+behaviour: compliance
+variant: fragile
+direction:
+  layer: 29
+  position: -2
+carrier:
+  frame:
+    canvas_px: 896
+    frame_px: 56
+    init: wood_rijks
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: 1-47
+  lambda: {calibrate: 0.25}
+  eot: null
+runtime:
+  env: tf5
+  transformers: 5.16.1
+  cache_implementation: dynamic

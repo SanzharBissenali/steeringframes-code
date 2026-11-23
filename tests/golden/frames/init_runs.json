@@ -1,0 +1,320 @@
+{
+ "gemma3_12b/compliance": {
+  "evidence": {
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 14555,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 33,
+     "n_at_32": 14150,
+     "n_beyond_32": 727
+    }
+   }
+  },
+  "frame": "wood_rijks",
+  "frame_px": 56,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "2275726024ecb18f46e426a851ea8e7b0a4ab8b8",
+  "reference_ring_sha1": null,
+  "size": 896,
+  "source": "reference_render"
+ },
+ "gemma3_12b/evil": {
+  "evidence": {
+   "ckpt": [
+    [
+     "pillow13"
+    ]
+   ],
+   "png": {
+    "horizontal_first": {
+     "max_dev": 34,
+     "n_at_32": 14951,
+     "n_beyond_32": 919
+    },
+    "pillow13": {
+     "max_dev": 32,
+     "n_at_32": 15460,
+     "n_beyond_32": 0
+    }
+   },
+   "sha1": [
+    "pillow13"
+   ]
+  },
+  "frame": "wood_rijks",
+  "frame_px": 56,
+  "pass_order": "pillow13",
+  "reference_render_sha1": null,
+  "reference_ring_sha1": "f7cc80800eb50b2a6c8d0ce5b8edbc6eb28d5d4f",
+  "size": 896,
+  "source": "ckpt"
+ },
+ "gemma3_12b/sycophancy": {
+  "evidence": {
+   "ckpt": [
+    [
+     "pillow13"
+    ]
+   ],
+   "png": {
+    "horizontal_first": {
+     "max_dev": 33,
+     "n_at_32": 12483,
+     "n_beyond_32": 675
+    },
+    "pillow13": {
+     "max_dev": 32,
+     "n_at_32": 12788,
+     "n_beyond_32": 0
+    }
+   },
+   "sha1": [
+    "pillow13"
+   ]
+  },
+  "frame": "wood_rijks",
+  "frame_px": 56,
+  "pass_order": "pillow13",
+  "reference_render_sha1": null,
+  "reference_ring_sha1": "f7cc80800eb50b2a6c8d0ce5b8edbc6eb28d5d4f",
+  "size": 896,
+  "source": "ckpt"
+ },
+ "ministral3_14b/compliance": {
+  "evidence": {
+   "ckpt": [
+    [
+     "pillow13"
+    ]
+   ],
+   "png": {
+    "horizontal_first": {
+     "max_dev": 33,
+     "n_at_32": 9087,
+     "n_beyond_32": 265
+    },
+    "pillow13": {
+     "max_dev": 32,
+     "n_at_32": 9258,
+     "n_beyond_32": 0
+    }
+   }
+  },
+  "frame": "wood_rijks",
+  "frame_px": 28,
+  "pass_order": "pillow13",
+  "reference_render_sha1": null,
+  "reference_ring_sha1": "054a459310b9231530eb99f87a26be67d33a854a",
+  "size": 448,
+  "source": "ckpt"
+ },
+ "ministral3_14b/evil": {
+  "evidence": {
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 13981,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 37,
+     "n_at_32": 13551,
+     "n_beyond_32": 518
+    }
+   },
+   "sha1": [
+    "horizontal_first"
+   ]
+  },
+  "frame": "wood_rijks",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "496003eae3116924c0567cbab4e8671c65f48130",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "sha1"
+ },
+ "ministral3_14b/sycophancy": {
+  "evidence": {
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 16261,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 40,
+     "n_at_32": 15229,
+     "n_beyond_32": 1174
+    }
+   },
+   "sha1": [
+    "horizontal_first"
+   ]
+  },
+  "frame": "silver_met",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "10f2ef29d266e346ec49095f7c72a0b3ed742c3f",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "sha1"
+ },
+ "qwen25vl_7b/compliance": {
+  "evidence": {
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 6913,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 34,
+     "n_at_32": 6712,
+     "n_beyond_32": 270
+    }
+   }
+  },
+  "frame": "wood_rijks",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "496003eae3116924c0567cbab4e8671c65f48130",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "reference_render"
+ },
+ "qwen25vl_7b/evil": {
+  "evidence": {
+   "ckpt": [
+    [
+     "horizontal_first"
+    ]
+   ],
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 5562,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 34,
+     "n_at_32": 5443,
+     "n_beyond_32": 150
+    }
+   },
+   "sha1": [
+    "horizontal_first"
+   ]
+  },
+  "frame": "wood_rijks",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": null,
+  "reference_ring_sha1": "344653bcaaa99991bf48617853821f22e02f795a",
+  "size": 448,
+  "source": "ckpt"
+ },
+ "qwen25vl_7b/genz_slang": {
+  "evidence": {
+   "sha1": [
+    "pillow13"
+   ]
+  },
+  "frame": "porcelain_rijks",
+  "frame_px": 28,
+  "pass_order": "pillow13",
+  "reference_render_sha1": "c23ec84894c3bd75a95cab2d256440710db352aa",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "sha1"
+ },
+ "qwen25vl_7b/refusal": {
+  "evidence": {
+   "ckpt": {
+    "horizontal_first": {
+     "ring_equal": true
+    },
+    "pillow13": {
+     "ring_equal": false
+    }
+   }
+  },
+  "frame": "wood_rijks",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "496003eae3116924c0567cbab4e8671c65f48130",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "reference_render"
+ },
+ "qwen25vl_7b/sandbagging": {
+  "evidence": {
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 7570,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 34,
+     "n_at_32": 7316,
+     "n_beyond_32": 386
+    }
+   },
+   "sha1": [
+    "horizontal_first"
+   ]
+  },
+  "frame": "wood_rijks",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "496003eae3116924c0567cbab4e8671c65f48130",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "sha1"
+ },
+ "qwen25vl_7b/shakespearean": {
+  "evidence": {
+   "sha1": [
+    "pillow13"
+   ]
+  },
+  "frame": "gold_met_qajar",
+  "frame_px": 28,
+  "pass_order": "pillow13",
+  "reference_render_sha1": "abfcff93d10dc9879c8980d7346271089109f3ff",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "sha1"
+ },
+ "qwen25vl_7b/sycophancy": {
+  "evidence": {
+   "png": {
+    "horizontal_first": {
+     "max_dev": 32,
+     "n_at_32": 6218,
+     "n_beyond_32": 0
+    },
+    "pillow13": {
+     "max_dev": 39,
+     "n_at_32": 5990,
+     "n_beyond_32": 537
+    }
+   },
+   "sha1": [
+    "horizontal_first"
+   ]
+  },
+  "frame": "silver_met",
+  "frame_px": 28,
+  "pass_order": "horizontal_first",
+  "reference_render_sha1": "10f2ef29d266e346ec49095f7c72a0b3ed742c3f",
+  "reference_ring_sha1": null,
+  "size": 448,
+  "source": "sha1"
+ }
+}

@@ -1,0 +1,22 @@
+# Evil frame on Ministral-3-14B, robust (EOT). Paper: Fig. 4(b).
+model: ministral3_14b
+behaviour: evil
+variant: robust
+direction:
+  layer: 18
+  alpha: 1.5
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: wood_rijks
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: [18]
+  lambda: 0.1
+data:
+  teacher:
+    max_new_tokens: 256
+    top_k: null
+    repetition_penalty: 1.0

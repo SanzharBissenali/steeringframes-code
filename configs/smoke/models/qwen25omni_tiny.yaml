@@ -1,0 +1,16 @@
+# A tiny random-init Qwen2.5-Omni Thinker (4 blocks of width 64; the real config and processor) for the smoke tests.
+# Not a model of the paper.
+name: qwen25omni_tiny
+hf_id: Qwen/Qwen2.5-Omni-7B
+revision: ae9e1690543ffd5c0221dc27f79834d0294cba00
+modality: audio
+env: tf4
+n_layers: 4
+hidden_size: 64
+clip_seconds: 2.0
+sample_rate: 16000
+dtype: float32
+extra:
+  registry: qwen25omni_7b
+  tiny: {n_layers: 4, seed: 0}
+  audio_tokens_per_clip: 50

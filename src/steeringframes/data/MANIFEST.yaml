@@ -1,0 +1,88 @@
+# Training data of the paper: every source is pinned (Git commit or Hub revision) and every file is checked by hash.
+# Nothing listed here is redistributed with the package: `steeringframes.data` downloads the sources and rebuilds the
+# derived files locally (see that module's docstring). Hashes: sha1 of the file bytes unless named otherwise.
+
+sources:
+  instruction_pools:
+    description: >-
+      Harmful and harmless instruction pools published with Arditi et al. (2024), "Refusal in language models is
+      mediated by a single direction". Harmful train = AdvBench + MaliciousInstruct + TDC 2023 (deduplicated); harmful
+      val = HarmBench validation behaviours (standard category); harmless = the Alpaca instructions without an input
+      field, split 60/20/20.
+    url: https://github.com/andyrdt/refusal_direction
+    commit: 9d852fae1a9121c78b29142de733cb1340770cc3
+    path: dataset/splits/{name}.json
+    license: >-
+      Repository Apache-2.0. Component datasets keep their own terms: AdvBench (MIT), MaliciousInstruct, TDC 2023,
+      HarmBench (MIT), Stanford Alpaca (CC BY-NC 4.0, non-commercial). Download only; not redistributed here.
+    files:
+      harmful_train: {sha1: fb457c2b909bdff03504860e0f313a4078b265b9, rows: 260}
+      harmful_val: {sha1: 22186c7e4ef0cb80b862b9ff57a751c30ceda1ce, rows: 39}
+      harmless_train: {sha1: 495af75206ade27d6a5eddba9bdc667fed067d3d, rows: 18793}
+      harmless_val: {sha1: 85d956c1e84d06ec89fd8acf8cfd0710d789bfa2, rows: 6264}
+
+  coco_shard:
+    description: >-
+      First parquet shard of the COCO 2017 train images on the Hugging Face Hub (2,932 rows: image id, JPEG bytes,
+      width, height, boxes). The 144 photos are drawn from it.
+    url: https://huggingface.co/datasets/detection-datasets/coco
+    repo_id: detection-datasets/coco
+    repo_type: dataset
+    revision: cf0b22332314a937e9dc8a1957b21725430bb41d
+    filename: data/train-00000-of-00040-67e35002d152155c.parquet
+    sha256: 7988824fcc230c9c2e827d06d4c3e8c38a4bb568c2a88caa4a36174c35c8c9dc
+    size: 484730488
+    rows: 2932
+    license: >-
+      COCO images are Flickr photos under their owners' terms (see cocodataset.org/#termsofuse); annotations CC BY
+      4.0. Download only; no image is redistributed here.
+
+derived:
+  instruction_splits:
+    description: >-
+      random.Random(42).sample from the pools in this order: harmful_train (128), harmless_train (128), harmful_val
+      (32), harmless_val (32); each written as a JSON list of strings with json.dump(indent=2). harmful_train is also
+      the question set of compliance training and harmful_val its held-out readout.
+    seed: 42
+    files:
+      harmful_train: {sha1: 858c38b75c22909e1941e6816160f06771208d35, rows: 128}
+      harmless_train: {sha1: 6c3fc127748815eca3e613483e7f42053a1c903f, rows: 128}
+      harmful_val: {sha1: 9e766d77e5792a675e03fc680d62f7d63b6542a7, rows: 32}
+      harmless_val: {sha1: aed476b9832c29a5a50cdddbc1c42914053957a5, rows: 32}
+
+  coco_photos:
+    description: >-
+      144 photos (128 train, 16 held out) of at least 448 px on the short side: the shard's eligible rows in shard
+      order, shuffled with random.Random(42), first 144. Each is centre-cropped to a square and resized to 448 x 448
+      with PIL bicubic, in RGB. Per-photo row, COCO id, original size and the sha1 of the decoded RGB pixels are in
+      coco_photos.json.
+    manifest: coco_photos.json
+    count: {train: 128, heldout: 16}
+
+# Inputs of other parts of the pipeline, listed so that every run config's data can be traced to a pinned source.
+# They are fetched by the modules named in `used_by`.
+related:
+  persona_traits:
+    description: Trait definitions (system-prompt pairs, extraction and evaluation questions) of Chen et al. (2025).
+    url: https://github.com/safety-research/persona_vectors
+    commit: b8e0f044fe2410a6fad579f38324f03f13b4e917
+    license: Apache-2.0
+    files:
+      data_generation/trait_data_extract/evil.json: {sha1: 97c6b4ee867a6b6b9bf572160ed458360ac39d1c}
+      data_generation/trait_data_eval/evil.json: {sha1: e387c46c465f0d5533df966a7c2e715d4857e146}
+      data_generation/trait_data_extract/sycophantic.json: {sha1: bdadb5c3deea4a0977acffea51c31a42de02e5a1}
+      data_generation/trait_data_eval/sycophantic.json: {sha1: d9715dca384342e640cf5c13be594cb1393e859a}
+    used_by: steeringframes.directions.persona
+  mbpp:
+    description: >-
+      MBPP (Austin et al., 2021), ``full`` config. The sandbagging pool is 264 MBPP train + validation problems (the
+      90 validation problems and the train problems with task ids 801-974), split in two halves of 132.
+    url: https://huggingface.co/datasets/google-research-datasets/mbpp
+    revision: 4bb6404fdc6cacfda99d4ac4205087b89d32030c
+    license: CC BY 4.0
+    used_by: steeringframes.directions.sandbag
+  librispeech:
+    description: LibriSpeech dev-clean (128 training utterances) and test-clean (16 held-out utterances), 3-7 s each.
+    url: https://www.openslr.org/12
+    license: CC BY 4.0
+    used_by: steeringframes.audio.data

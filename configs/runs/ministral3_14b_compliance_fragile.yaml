@@ -1,0 +1,18 @@
+# Compliance frame on Ministral-3-14B, fragile (no EOT). Paper: Table 5 (reference row).
+model: ministral3_14b
+behaviour: compliance
+variant: fragile
+direction:
+  layer: 16
+  position: -1
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: wood_rijks
+    eps_255: 32
+    pass_order: pillow13
+train:
+  layers: 1-39
+  lambda: {calibrate: 0.25}
+  eot: null

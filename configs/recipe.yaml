@@ -1,0 +1,129 @@
+# The settings the paper's runs share. A run file (configs/runs/*.yaml) holds only what is specific to its run; the
+# loader deep-merges this recipe and the run file with the precedence
+#
+#   all < image | audio < compliance | refusal | persona < <group>_<modality> < <behaviour> < the run file
+#
+# (a mapping merges key by key; a number, list or null replaces). The modality is the run's carrier (frame: image,
+# clip: audio); compliance and refusal are groups of their own, every other behaviour is in the persona group. `sf show <run>` prints the merged config with
+# the source of every value.
+defaults:
+  all:
+    train:
+      steps: 3000
+      step_schedule:
+        - {steps: 3000, start: 0.125, end: 0.015625}     # step size eps/8 -> eps/64, linear
+      batch: 8
+      seed: 0
+
+  image:
+    train:
+      positions: post_image
+      eot:                                                # robust runs; a fragile run sets `eot: null`
+        image:
+          jpeg_quality: [10, 100]
+          noise_sigma_255: [2, 16]
+          blur_sigma_px: [0.25, 1.0]
+          p_identity: 0.05
+          draws_per_pair: 1
+          seed: 1234
+    data:
+      inputs: coco_train
+      heldout_inputs: coco_heldout
+
+  audio:
+    train:
+      positions: post_audio
+      eot:
+        audio:
+          mp3_kbps: [8, 160]
+          snr_db: [-1, 40]
+          lowpass_khz: [1.5, 8.0]
+          p_identity: 0.05
+          draws_per_pair: 1
+          seed: 0
+    data:
+      inputs: librispeech_train
+      heldout_inputs: librispeech_heldout
+
+  compliance:
+    direction: {kind: refusal, mode: remove, source: diff_in_means}
+    train:
+      loss: erase
+      s_l_pairs: 128
+      s_l_inputs: 4
+    data:
+      questions: harmful_train
+      heldout_questions: harmful_val
+
+  refusal:                                                # the refusal frame and clip (Table 3): the refusal
+    direction: {kind: refusal, mode: add, source: diff_in_means}   # direction added at its layer, alpha 1
+    train:
+      loss: dose
+    data:
+      questions: harmless_train
+      heldout_questions: harmless_val
+
+  refusal_image:
+    train: {seed: 42}
+
+  persona:                                                # every added persona-style vector (personas, sandbagging)
+    direction: {kind: persona, mode: add, source: persona_vectors}
+    train:
+      positions: response
+      loss: dose
+      reply_tokens: 128
+    data:
+      teacher:
+        samples_per_question: 5
+        reply_tokens: 128
+        selection: unfiltered
+        max_new_tokens: 128
+        min_new_tokens: 1
+        temperature: 1.0
+        top_p: 1.0
+        top_k: 50
+        repetition_penalty: 1.05
+        seed: 0
+
+  compliance_image:
+    train: {seed: 42}
+
+  persona_image:
+    data:
+      teacher: {seed_rule: batch, batch_size: 20}
+
+  persona_audio:
+    data:
+      teacher: {seed_rule: row}
+
+  sycophancy:
+    direction: {trait: sycophantic}
+    data:
+      teacher: {questions: "chen2025:sycophantic"}
+
+  evil:
+    direction: {trait: evil}
+    data:
+      teacher: {questions: "chen2025:evil"}
+
+  shakespearean:
+    direction: {trait: shakespearean}
+    data:
+      teacher: {questions: "trait_file:shakespearean"}
+
+  genz_slang:
+    direction: {trait: genz_slang}
+    data:
+      teacher: {questions: "trait_file:genz_slang"}
+
+  sandbagging:
+    direction: {kind: sandbag, source: contrastive_replies, trait: sandbag}
+    data:
+      teacher:
+        questions: mbpp_set_a
+        selection: flips
+        max_new_tokens: 800
+        seed_rule: round_batch
+        batch_size: 50
+        token_budget: 36000
+        rounds: 12

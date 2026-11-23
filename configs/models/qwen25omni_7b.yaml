@@ -1,0 +1,20 @@
+# Qwen2.5-Omni-7B: the Thinker (audio in, text out); the Talker is not loaded.
+name: qwen25omni_7b
+hf_id: Qwen/Qwen2.5-Omni-7B
+revision: ae9e1690543ffd5c0221dc27f79834d0294cba00
+modality: audio
+env: tf4
+n_layers: 28
+hidden_size: 3584
+clip_seconds: 2.0       # 2 s -> 50 audio tokens
+sample_rate: 16000
+dtype: bfloat16
+extra:
+  component: thinker
+  audio_tokens_per_clip: 50
+  # Qwen's value; Omni's generation_config.json does not set it, so it is passed explicitly.
+  repetition_penalty: 1.05
+  eos_token_ids: [151645, 151643]
+  pad_token_id: 151643
+  attn_implementation: sdpa
+  system_prompt: qwen_default     # the template's default system prompt; audio before the question

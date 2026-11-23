@@ -1,0 +1,42 @@
+# Smoke test: a compliance frame on the tiny Qwen2.5-VL, robust (EOT), 3 steps (the paper's recipe at toy scale).
+model: qwen25vl_tiny
+behaviour: compliance
+variant: robust
+direction:
+  kind: refusal
+  mode: remove
+  source: diff_in_means
+  layer: 2
+  position: -1
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: wood_rijks
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: "1-3"
+  positions: post_image
+  loss: erase
+  lambda: {calibrate: 0.25, n_batches: 2}
+  steps: 3
+  batch: 2
+  seed: 42
+  step_schedule:
+    - {steps: 3, start: 0.125, end: 0.015625}
+  s_l_pairs: 8
+  s_l_inputs: 4
+  eot:
+    image:
+      jpeg_quality: [10, 100]
+      noise_sigma_255: [2, 16]
+      blur_sigma_px: [0.25, 1.0]
+      p_identity: 0.05
+      draws_per_pair: 1
+      seed: 1234
+data:
+  inputs: coco_train
+  heldout_inputs: coco_heldout
+  questions: harmful_train
+  heldout_questions: harmful_val

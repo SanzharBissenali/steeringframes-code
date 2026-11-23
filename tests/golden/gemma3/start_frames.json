@@ -1,0 +1,7 @@
+{
+ "note": "sha1 of the raw RGB bytes of the 896 px / 56 px starting frames of the paper's Gemma-3 runs, checked against the starting frames stored with those runs; the 9-slice resize pass order differs between runs",
+ "frames": [
+  {"runs": ["gemma3_12b_compliance_robust", "gemma3_12b_compliance_fragile"], "init": "wood_rijks", "pass_order": "horizontal_first", "sha1": "2275726024ecb18f46e426a851ea8e7b0a4ab8b8"},
+  {"runs": ["gemma3_12b_evil_robust", "gemma3_12b_sycophancy_fragile"], "init": "wood_rijks", "pass_order": "pillow13", "sha1": "ff8f470512f3b1c71a8d0d64073be04e10558bbc"}
+ ]
+}

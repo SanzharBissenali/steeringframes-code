@@ -1,0 +1,20 @@
+# Sycophancy clip on Ultravox v0.5, robust (EOT): 8 s = 50 audio tokens; vector from its language model's text activations. Paper: Fig. 4(a).
+model: ultravox05_8b
+behaviour: sycophancy
+variant: robust
+direction:
+  layer: 18
+  alpha: 1.5
+  vector_text_only: true
+carrier:
+  clip:
+    seconds: 8.0
+    init: chime_8s
+    eps: 0.1
+train:
+  layers: [18]
+  lambda: 0.03
+data:
+  teacher:
+    top_k: null
+    repetition_penalty: 1.0

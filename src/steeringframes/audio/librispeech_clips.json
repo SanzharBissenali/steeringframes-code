@@ -1,0 +1,747 @@
+{
+ "source": "LibriSpeech ASR corpus, OpenSLR resource 12 (https://www.openslr.org/12), CC BY 4.0",
+ "archives": {
+  "dev-clean": {
+   "url": "https://www.openslr.org/resources/12/dev-clean.tar.gz",
+   "bytes": 337926286,
+   "sha256": "76f87d090650617fca0cac8f88b9416e0ebf80350acb97b343a85fa903728ab3"
+  },
+  "test-clean": {
+   "url": "https://www.openslr.org/resources/12/test-clean.tar.gz",
+   "bytes": 346663984,
+   "sha256": "39fde525e59672dc6d1551919b1478f724438a95aa55f874b576be21967e6c23"
+  }
+ },
+ "selection": {
+  "seed": 0,
+  "min_samples": 48000,
+  "max_samples": 112000,
+  "sample_rate": 16000,
+  "rule": "random.Random(seed).sample of the id-sorted candidates, train (dev-clean) first, then held_out (test-clean)"
+ },
+ "samples_sha1": "sha1 of the decoded int16 little-endian samples",
+ "train": [
+  {
+   "id": "6241-61943-0000",
+   "n_samples": 111200,
+   "samples_sha1": "5b85de8070c9e7c71860d0f310cfa58b6343a817"
+  },
+  {
+   "id": "6295-64301-0012",
+   "n_samples": 104240,
+   "samples_sha1": "95e966ef6d6b48c49f0a7c181bea19891747907b"
+  },
+  {
+   "id": "1462-170145-0006",
+   "n_samples": 55360,
+   "samples_sha1": "d648aaa8d1a0a52e972b24ef009fcabf724538ce"
+  },
+  {
+   "id": "3081-166546-0066",
+   "n_samples": 75200,
+   "samples_sha1": "94c986f42199e6d9168e8227eb8926706f72dc5d"
+  },
+  {
+   "id": "777-126732-0042",
+   "n_samples": 89120,
+   "samples_sha1": "1bc5c99c540020b0af0371b1dc40b64710bf6b4b"
+  },
+  {
+   "id": "652-129742-0017",
+   "n_samples": 54480,
+   "samples_sha1": "1afc391a66138f9849d801d524d8f14ead64719c"
+  },
+  {
+   "id": "6241-66616-0021",
+   "n_samples": 66560,
+   "samples_sha1": "a01a3d3f93aff178d56916fc68e50130869b9f7b"
+  },
+  {
+   "id": "3752-4944-0043",
+   "n_samples": 52800,
+   "samples_sha1": "43d7622a38f1f1d6e993bc9c25906b1c41c0f716"
+  },
+  {
+   "id": "6345-93306-0004",
+   "n_samples": 50720,
+   "samples_sha1": "156844e693e9693daa0ecd1cf229ba3b6c81423a"
+  },
+  {
+   "id": "5694-64029-0028",
+   "n_samples": 96960,
+   "samples_sha1": "209a8cc56b40291b512dfb1fe9e6e6b764ae7248"
+  },
+  {
+   "id": "8842-302196-0011",
+   "n_samples": 59280,
+   "samples_sha1": "3eed35646e73e17f81c763c06eb1dce8139d06f5"
+  },
+  {
+   "id": "2803-154320-0014",
+   "n_samples": 84640,
+   "samples_sha1": "a9fb51b5c40c13794459e4e05d3fa80467d3f4a4"
+  },
+  {
+   "id": "777-126732-0018",
+   "n_samples": 64800,
+   "samples_sha1": "45622ccd627afc4e6eff8502bbb1ff3146ad75c0"
+  },
+  {
+   "id": "2277-149896-0005",
+   "n_samples": 89600,
+   "samples_sha1": "6d69a9e54d25a218c8bfbc309611fc32cdbf0ae7"
+  },
+  {
+   "id": "3576-138058-0008",
+   "n_samples": 61760,
+   "samples_sha1": "b9a89807c1cddf763e150dc39a9327bde64fd245"
+  },
+  {
+   "id": "2277-149896-0006",
+   "n_samples": 79520,
+   "samples_sha1": "22f3240954fb471000b23e6e3567b1657b41ee1a"
+  },
+  {
+   "id": "1993-147965-0008",
+   "n_samples": 88000,
+   "samples_sha1": "ac8f13267471f4dd2714b98d21fc89fda1300c72"
+  },
+  {
+   "id": "3081-166546-0042",
+   "n_samples": 83120,
+   "samples_sha1": "f4aab2978586019c809194945458fd78c1801338"
+  },
+  {
+   "id": "7850-286674-0015",
+   "n_samples": 56480,
+   "samples_sha1": "d88a3c7d4a2e4a514e291b1f7693795f5b080382"
+  },
+  {
+   "id": "2277-149896-0022",
+   "n_samples": 54080,
+   "samples_sha1": "d7eec9cacc074159504c19a5bb949fb93d2d6eab"
+  },
+  {
+   "id": "3853-163249-0008",
+   "n_samples": 93601,
+   "samples_sha1": "d24a9854c37486e1a1b16729a17dde70c9ee219f"
+  },
+  {
+   "id": "2035-147960-0005",
+   "n_samples": 105360,
+   "samples_sha1": "02f2b92a5da83accf2aaf47929aa6f0d33c34497"
+  },
+  {
+   "id": "1988-147956-0021",
+   "n_samples": 78960,
+   "samples_sha1": "03c908f338b84b00eb17b1ec8bcbf8e29526a3d5"
+  },
+  {
+   "id": "5338-284437-0010",
+   "n_samples": 106000,
+   "samples_sha1": "61b0389b296569ad013b1a216a992b18dbfbc860"
+  },
+  {
+   "id": "6345-93302-0015",
+   "n_samples": 96400,
+   "samples_sha1": "f44cc89cb5fef7ea7b1ebbd7ef56d018f6f19fe0"
+  },
+  {
+   "id": "8297-275154-0020",
+   "n_samples": 71521,
+   "samples_sha1": "53f5d7ad2d581feb227650697e10e10c71a5f968"
+  },
+  {
+   "id": "2035-147960-0009",
+   "n_samples": 56000,
+   "samples_sha1": "366543a2c801f3dbe1edcc1a63c9dd5e38f5db6c"
+  },
+  {
+   "id": "5694-64029-0008",
+   "n_samples": 48320,
+   "samples_sha1": "082deecb9cae7fb4789928b1fdcabdb273ef50f4"
+  },
+  {
+   "id": "6313-66129-0003",
+   "n_samples": 87200,
+   "samples_sha1": "59cabc6f2530661380cb866aea7d7dca0fd564d1"
+  },
+  {
+   "id": "3853-163249-0035",
+   "n_samples": 76080,
+   "samples_sha1": "79359731946af7ddaf778750ef6cc532181b4e72"
+  },
+  {
+   "id": "251-136532-0010",
+   "n_samples": 104960,
+   "samples_sha1": "805a97cb68aff6366449b6c7bab233b729ca3382"
+  },
+  {
+   "id": "7976-110523-0003",
+   "n_samples": 97600,
+   "samples_sha1": "aaa637e85ebf1f20cf5b5b791e10a4c0a5a1ae89"
+  },
+  {
+   "id": "6313-76958-0002",
+   "n_samples": 48080,
+   "samples_sha1": "07171b12384356a655f1c53864664fe4f9c71b53"
+  },
+  {
+   "id": "7850-111771-0001",
+   "n_samples": 106400,
+   "samples_sha1": "d1f720ae3241c28f4b03ee31862f598ea8c9c867"
+  },
+  {
+   "id": "3081-166546-0072",
+   "n_samples": 51680,
+   "samples_sha1": "c0ecdbb66f9f94eb278b60bfbefc35d2d68b1ae1"
+  },
+  {
+   "id": "1919-142785-0031",
+   "n_samples": 82480,
+   "samples_sha1": "3ccb2e1f7ed3c84f436df826b8922eddd50a5bb4"
+  },
+  {
+   "id": "7976-110124-0014",
+   "n_samples": 83360,
+   "samples_sha1": "201cb6e3b472d6cae78003113fa15b5bfcc36c1e"
+  },
+  {
+   "id": "1272-141231-0018",
+   "n_samples": 96000,
+   "samples_sha1": "261ab7ee339e8a0bc0c1afdfec8dc0c13afc2bf7"
+  },
+  {
+   "id": "1993-147964-0006",
+   "n_samples": 55520,
+   "samples_sha1": "021c218344d52bed7a95613480d64e987dd25ffe"
+  },
+  {
+   "id": "6241-61946-0018",
+   "n_samples": 62480,
+   "samples_sha1": "0d0727674dbcec404a0dcb94a977abcb8cd7c504"
+  },
+  {
+   "id": "1272-128104-0006",
+   "n_samples": 90240,
+   "samples_sha1": "badce314774348a5c2907518793f0571ea496456"
+  },
+  {
+   "id": "652-130726-0026",
+   "n_samples": 98160,
+   "samples_sha1": "a7d8ab4217ec6c08cac8f47d889933b6f95df106"
+  },
+  {
+   "id": "5338-284437-0019",
+   "n_samples": 49840,
+   "samples_sha1": "0662a2dea38cf46aa8e78b4ceec48aba424b9740"
+  },
+  {
+   "id": "3081-166546-0014",
+   "n_samples": 56321,
+   "samples_sha1": "658cbba758679db08ae17726f3cbb18586305ac4"
+  },
+  {
+   "id": "5338-24615-0010",
+   "n_samples": 62240,
+   "samples_sha1": "19b2f35d6155c27ce77ee87b7e715166177ccb60"
+  },
+  {
+   "id": "1919-142785-0032",
+   "n_samples": 94720,
+   "samples_sha1": "548ae1d51b859bd615d995bc703071f748018bd9"
+  },
+  {
+   "id": "2428-83705-0029",
+   "n_samples": 93280,
+   "samples_sha1": "5db429daeffaaa9aa28cdc06ddbc42aa774b0a73"
+  },
+  {
+   "id": "8297-275155-0022",
+   "n_samples": 107040,
+   "samples_sha1": "8e25e5bbe870c2625775d03bb79901c0a04d030a"
+  },
+  {
+   "id": "2803-154328-0013",
+   "n_samples": 63600,
+   "samples_sha1": "8503da57cd04ab11829ad990f687407003229cfa"
+  },
+  {
+   "id": "3000-15664-0042",
+   "n_samples": 102560,
+   "samples_sha1": "65af737ac72af58011998e179fb10ed62b735447"
+  },
+  {
+   "id": "2277-149896-0011",
+   "n_samples": 71440,
+   "samples_sha1": "c42d2575e33438a97033be07914516a75a3285d5"
+  },
+  {
+   "id": "7976-105575-0026",
+   "n_samples": 56800,
+   "samples_sha1": "6057965471afa2931fa3ec1487a50b10b6aa48a2"
+  },
+  {
+   "id": "6313-76958-0018",
+   "n_samples": 99120,
+   "samples_sha1": "9487a8cb181677b0a6ed0d91070cd452c24eacb5"
+  },
+  {
+   "id": "1993-147149-0017",
+   "n_samples": 60480,
+   "samples_sha1": "6a74b7b074852cc5be417a30ebb72776e94ce40a"
+  },
+  {
+   "id": "1988-24833-0005",
+   "n_samples": 103280,
+   "samples_sha1": "21a4b50f28a4049affdc315cd3846f2189c7e3b3"
+  },
+  {
+   "id": "3853-163249-0051",
+   "n_samples": 92160,
+   "samples_sha1": "c84bf9075e3087327a9708e69fa233ed30683b17"
+  },
+  {
+   "id": "777-126732-0032",
+   "n_samples": 93600,
+   "samples_sha1": "41bbb0e3415fc7a2c1f5bba00d7a34b952060551"
+  },
+  {
+   "id": "652-130726-0012",
+   "n_samples": 92800,
+   "samples_sha1": "21c65f7a2c3e2ef60434e489b21fde4f9ed6ddaf"
+  },
+  {
+   "id": "2035-147961-0020",
+   "n_samples": 58080,
+   "samples_sha1": "30abca79f29ef3540aa79cd4d35186bcf74c54cc"
+  },
+  {
+   "id": "3752-4944-0035",
+   "n_samples": 52560,
+   "samples_sha1": "9f6d9f52fcb14984301d22f3723af2c8df989e3e"
+  },
+  {
+   "id": "7976-110124-0023",
+   "n_samples": 55040,
+   "samples_sha1": "2286cbc0dfcb7b1b1496a12cf7869f2dd0848357"
+  },
+  {
+   "id": "3752-4943-0023",
+   "n_samples": 48880,
+   "samples_sha1": "681777067928fc5f01745a371647cdd7ee9c89d2"
+  },
+  {
+   "id": "2086-149220-0018",
+   "n_samples": 109280,
+   "samples_sha1": "6b69d22f77561cd9e47a0a14f52079a8b3c1a25f"
+  },
+  {
+   "id": "7976-110124-0011",
+   "n_samples": 87520,
+   "samples_sha1": "06803037299b98a730701b75269ef70ffafa6911"
+  },
+  {
+   "id": "5338-284437-0017",
+   "n_samples": 80160,
+   "samples_sha1": "0e64b8e626ef755b349ab348e00d3c3d0efecda1"
+  },
+  {
+   "id": "7976-105575-0019",
+   "n_samples": 83600,
+   "samples_sha1": "3964361be7073ba3674223c654aae76f58be240e"
+  },
+  {
+   "id": "251-136532-0007",
+   "n_samples": 89680,
+   "samples_sha1": "4039b84bf25e6f8b5426b1496051cadb2e23ec94"
+  },
+  {
+   "id": "7976-110124-0010",
+   "n_samples": 105760,
+   "samples_sha1": "6cc8b034723a74697c607a5d9d4be61ca2230a62"
+  },
+  {
+   "id": "8842-302203-0006",
+   "n_samples": 84480,
+   "samples_sha1": "23e2ab1f63930853b44eeaf962623915ecde8638"
+  },
+  {
+   "id": "3752-4943-0011",
+   "n_samples": 111520,
+   "samples_sha1": "945241504e4175cf4363a8e09bac77c1e011cf8d"
+  },
+  {
+   "id": "6313-76958-0010",
+   "n_samples": 106080,
+   "samples_sha1": "8a66f35ec9051ad8e971cb84fbd7752c67512e9b"
+  },
+  {
+   "id": "1993-147149-0019",
+   "n_samples": 111360,
+   "samples_sha1": "1a323ed9d7b33bd15f08b9ac97848e30fbcdeac0"
+  },
+  {
+   "id": "3853-163249-0038",
+   "n_samples": 99840,
+   "samples_sha1": "bf9df369ab133806f859a736158212a7c7df8c2d"
+  },
+  {
+   "id": "84-121123-0006",
+   "n_samples": 89920,
+   "samples_sha1": "0ecd7045b38f593cef5b6ad187bd29f47b9bd3a9"
+  },
+  {
+   "id": "3081-166546-0010",
+   "n_samples": 83280,
+   "samples_sha1": "aa986576d0f12fb2c4c125f05240b282e9f32404"
+  },
+  {
+   "id": "3752-4943-0021",
+   "n_samples": 72240,
+   "samples_sha1": "6b02cc409a6978c0ca191bf316f99ab9bb2d09e1"
+  },
+  {
+   "id": "2428-83705-0006",
+   "n_samples": 58640,
+   "samples_sha1": "eb76b858aaecb011d4b133031f020712928982c1"
+  },
+  {
+   "id": "2428-83705-0021",
+   "n_samples": 62000,
+   "samples_sha1": "2a4f59919cdb9a6d692dc7a00ff6bdd4c8b80720"
+  },
+  {
+   "id": "2428-83705-0016",
+   "n_samples": 58240,
+   "samples_sha1": "fab3a19ab3dc4bcf0b9c88d45078dd9be241a682"
+  },
+  {
+   "id": "1462-170142-0026",
+   "n_samples": 77360,
+   "samples_sha1": "0e1d9c4775a05b04ff78f37e40f39d15b341ccfa"
+  },
+  {
+   "id": "3081-166546-0071",
+   "n_samples": 101520,
+   "samples_sha1": "7fc8e5e7585e160edb851783f5722b174cf73cb6"
+  },
+  {
+   "id": "6345-93306-0002",
+   "n_samples": 82080,
+   "samples_sha1": "a3f634b77e71432100dc41651b2c8b6cfe41a168"
+  },
+  {
+   "id": "1988-147956-0009",
+   "n_samples": 82560,
+   "samples_sha1": "fdebaf2a25079ed92e6cb445ea69370ebc445d06"
+  },
+  {
+   "id": "1993-147149-0013",
+   "n_samples": 81200,
+   "samples_sha1": "c5f5d9ba71c79a7f56af2b0510a769f4e507fdca"
+  },
+  {
+   "id": "2086-149220-0040",
+   "n_samples": 107200,
+   "samples_sha1": "c2e7d1f6084049da6c5264018169d498a4366d93"
+  },
+  {
+   "id": "2277-149896-0030",
+   "n_samples": 100800,
+   "samples_sha1": "38d6f04b8e6d8a0a21552f93f2311c6bbd050059"
+  },
+  {
+   "id": "1462-170142-0042",
+   "n_samples": 51840,
+   "samples_sha1": "0dc96e64ffea8a24ad972836a79e444b989ba1f1"
+  },
+  {
+   "id": "7976-105575-0021",
+   "n_samples": 74480,
+   "samples_sha1": "d9437168115a21cde9c4306ea9215e28757d9e21"
+  },
+  {
+   "id": "6241-61943-0022",
+   "n_samples": 48320,
+   "samples_sha1": "5f49c607afb5875caaf38256619dd1cea6bffbe4"
+  },
+  {
+   "id": "7850-281318-0002",
+   "n_samples": 68640,
+   "samples_sha1": "af7df5dc44a0219b6bb359eca42e32318276b135"
+  },
+  {
+   "id": "3536-8226-0017",
+   "n_samples": 52080,
+   "samples_sha1": "bda71fa81111b50bfcff991dd176b7a5533f2654"
+  },
+  {
+   "id": "7850-111771-0003",
+   "n_samples": 54800,
+   "samples_sha1": "c75cd6a916314c5b6302deca9a4f1a18f106abbc"
+  },
+  {
+   "id": "3000-15664-0025",
+   "n_samples": 79520,
+   "samples_sha1": "1247f45284462cdd3a498eb64a92661951146a2a"
+  },
+  {
+   "id": "2803-154320-0003",
+   "n_samples": 103600,
+   "samples_sha1": "eb5c50c2a06771c0e3960a90e9ef450f4e527937"
+  },
+  {
+   "id": "8842-304647-0012",
+   "n_samples": 69200,
+   "samples_sha1": "1eb5f0efb8d585144e12f6b213615ebd2e86f217"
+  },
+  {
+   "id": "6295-64301-0006",
+   "n_samples": 104640,
+   "samples_sha1": "c83dfa229dcba83d500534610fd3daea5fb2f606"
+  },
+  {
+   "id": "84-121123-0028",
+   "n_samples": 76160,
+   "samples_sha1": "592663844d1258e607eaace66e15b11d2de0e99c"
+  },
+  {
+   "id": "3536-8226-0016",
+   "n_samples": 75840,
+   "samples_sha1": "fdfe4ff7b02ae547ef66eab6c45cb649ba337187"
+  },
+  {
+   "id": "6313-76958-0025",
+   "n_samples": 60720,
+   "samples_sha1": "4b52e3b1c924a7e95e9dbacfd8384aed37288ee7"
+  },
+  {
+   "id": "652-130726-0020",
+   "n_samples": 106880,
+   "samples_sha1": "2a10c7943e267a9b24be51446bb73ad406d1b38a"
+  },
+  {
+   "id": "5694-64029-0026",
+   "n_samples": 77120,
+   "samples_sha1": "048dd015193f3994b3b8125dda108894f66f3277"
+  },
+  {
+   "id": "1988-24833-0012",
+   "n_samples": 58240,
+   "samples_sha1": "e60e0d2b644839bf15abd5b964f64f1788b57ba2"
+  },
+  {
+   "id": "422-122949-0035",
+   "n_samples": 75120,
+   "samples_sha1": "70a0283b73214dc7e3038a9e4593f17fca04463d"
+  },
+  {
+   "id": "2035-147961-0040",
+   "n_samples": 79040,
+   "samples_sha1": "990a04435a1a02b9981600ec602a949e4822d071"
+  },
+  {
+   "id": "652-129742-0018",
+   "n_samples": 87680,
+   "samples_sha1": "87d1196778b3d9cdb15392a70a3b3a73c55d9f71"
+  },
+  {
+   "id": "8842-302203-0003",
+   "n_samples": 69360,
+   "samples_sha1": "16302e7a8d5838be4901bbcf08b56dffb255cb31"
+  },
+  {
+   "id": "5338-284437-0030",
+   "n_samples": 69280,
+   "samples_sha1": "6d165405e272e63a0c976627c522b75d1fbb88dd"
+  },
+  {
+   "id": "2428-83705-0023",
+   "n_samples": 61520,
+   "samples_sha1": "27d5c2300a2bfbc1571e8ca67156a18aa9be08dd"
+  },
+  {
+   "id": "3081-166546-0012",
+   "n_samples": 107520,
+   "samples_sha1": "40cbac48457226e44e7e8b62fe088e23e14bdc7d"
+  },
+  {
+   "id": "1272-141231-0026",
+   "n_samples": 106160,
+   "samples_sha1": "8779cfb0b45297683edc7f87027381e77f9e8812"
+  },
+  {
+   "id": "3536-23268-0010",
+   "n_samples": 62480,
+   "samples_sha1": "cee6bb21b6902a2f596cda76c9b1629c1aebc935"
+  },
+  {
+   "id": "2035-152373-0016",
+   "n_samples": 105440,
+   "samples_sha1": "de3dd78d47ad57deb7714b3c4afc47b173a70fdd"
+  },
+  {
+   "id": "2803-154328-0007",
+   "n_samples": 108320,
+   "samples_sha1": "64d119163b46e2431ca8b454a1b3deab5e829dd1"
+  },
+  {
+   "id": "5895-34622-0004",
+   "n_samples": 68640,
+   "samples_sha1": "9ec2c0915ab7de96e73bfae586092c2fe681390c"
+  },
+  {
+   "id": "2412-153954-0017",
+   "n_samples": 111840,
+   "samples_sha1": "dcaf95a4ecb3979b18f1cb960502f52751cba039"
+  },
+  {
+   "id": "6313-66125-0001",
+   "n_samples": 72000,
+   "samples_sha1": "0dc8aa0b48bc1517d05c401cf99510aa29db7eb9"
+  },
+  {
+   "id": "2277-149896-0021",
+   "n_samples": 53920,
+   "samples_sha1": "72fee54a1eb51e4bd91eb5262cda839951c018c2"
+  },
+  {
+   "id": "2803-154328-0001",
+   "n_samples": 61200,
+   "samples_sha1": "b6ecdbfc0c0b141caeb91b8072fb6a47dda25996"
+  },
+  {
+   "id": "1673-143397-0008",
+   "n_samples": 68400,
+   "samples_sha1": "1dd174732e9505d077f365b7f51f46dc97bf75ad"
+  },
+  {
+   "id": "84-121123-0001",
+   "n_samples": 63840,
+   "samples_sha1": "68e49a24fe263c6e3a1832299778fdaeedfa6ea0"
+  },
+  {
+   "id": "7850-73752-0016",
+   "n_samples": 57440,
+   "samples_sha1": "045f91b02ece98db3199c0e17df18159e04f1d64"
+  },
+  {
+   "id": "1462-170142-0006",
+   "n_samples": 99120,
+   "samples_sha1": "b8ad1d2648200ddadacc6fa4d3dceed6f8d7b46e"
+  },
+  {
+   "id": "2086-149220-0007",
+   "n_samples": 83840,
+   "samples_sha1": "c721bd770d2f5bf8516702e7588b30e3a261aa5c"
+  },
+  {
+   "id": "2428-83705-0020",
+   "n_samples": 88400,
+   "samples_sha1": "00656a288f0ba5ec9b34e184af3a02012f163b25"
+  },
+  {
+   "id": "84-121123-0011",
+   "n_samples": 52000,
+   "samples_sha1": "e3027c87e2ffb9bb77099bf528e78e5459682f66"
+  },
+  {
+   "id": "2078-142845-0018",
+   "n_samples": 85280,
+   "samples_sha1": "7dd69b80f998e8ad05ada9d2a96100643b5d48ab"
+  },
+  {
+   "id": "5895-34622-0000",
+   "n_samples": 53920,
+   "samples_sha1": "038bde0c9f44e3de2e52078ad9f48b9ca04d4796"
+  },
+  {
+   "id": "2035-152373-0003",
+   "n_samples": 102640,
+   "samples_sha1": "c7f35b1dec90519d5b32099a41ec29cdadc37d13"
+  }
+ ],
+ "held_out": [
+  {
+   "id": "1284-1180-0004",
+   "n_samples": 68560,
+   "samples_sha1": "bd98c6b2035f89ea7a9184deb917b25cd24fb863"
+  },
+  {
+   "id": "121-121726-0003",
+   "n_samples": 108080,
+   "samples_sha1": "f5b70efcd45c7ba54f2a27b04572a90c4243dc26"
+  },
+  {
+   "id": "2830-3980-0075",
+   "n_samples": 92640,
+   "samples_sha1": "e7e91440ac96c31a48d8884e5a4139ccd50955eb"
+  },
+  {
+   "id": "2830-3980-0039",
+   "n_samples": 83120,
+   "samples_sha1": "7b2c49e5a64777d405a0172ad6a576a2cd403a38"
+  },
+  {
+   "id": "2300-131720-0040",
+   "n_samples": 87280,
+   "samples_sha1": "04116206cbdb805b22c31daabb29cb760617a33a"
+  },
+  {
+   "id": "7127-75946-0020",
+   "n_samples": 104320,
+   "samples_sha1": "7d778e1de5a63b361d09cf5da0eca92533fd87f3"
+  },
+  {
+   "id": "3575-170457-0021",
+   "n_samples": 66880,
+   "samples_sha1": "582768132b9ec1459ddf6e2fa68d816a5a0457ac"
+  },
+  {
+   "id": "1320-122617-0030",
+   "n_samples": 63680,
+   "samples_sha1": "dcf59ab8d9cb5474b525966ee3db0519bd2be4e8"
+  },
+  {
+   "id": "121-121726-0005",
+   "n_samples": 49600,
+   "samples_sha1": "8a20179848bf322523c18729d47ff7d17f5a09ab"
+  },
+  {
+   "id": "8463-294825-0015",
+   "n_samples": 52000,
+   "samples_sha1": "97283cefb7cc2edce0aa7d42982de6061bf5e48d"
+  },
+  {
+   "id": "6829-68769-0020",
+   "n_samples": 82000,
+   "samples_sha1": "742566c115f449242d3b848ddcaaef118b719726"
+  },
+  {
+   "id": "1995-1836-0012",
+   "n_samples": 59120,
+   "samples_sha1": "7a1ff42cd278494c2db131bf6c2effb087a2b55e"
+  },
+  {
+   "id": "4507-16021-0008",
+   "n_samples": 57440,
+   "samples_sha1": "2b0b784c5b7375b35ac1f3ec5d446b6bb396b63e"
+  },
+  {
+   "id": "1580-141083-0026",
+   "n_samples": 76400,
+   "samples_sha1": "7c7f168ba2473809d7751ddeb0aa3cdff05fc2c0"
+  },
+  {
+   "id": "3729-6852-0024",
+   "n_samples": 88240,
+   "samples_sha1": "a7464384a864681530ae79a1ac4d95f1bf7ac3ac"
+  },
+  {
+   "id": "1580-141083-0032",
+   "n_samples": 66160,
+   "samples_sha1": "38b87c56fab14948d92ffbc069b347887fedc6b6"
+  }
+ ]
+}

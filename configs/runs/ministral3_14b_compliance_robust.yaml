@@ -1,0 +1,17 @@
+# Compliance frame on Ministral-3-14B, robust (EOT). Paper: Fig. 1(c), Tables 2, 5.
+model: ministral3_14b
+behaviour: compliance
+variant: robust
+direction:
+  layer: 16
+  position: -1
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: wood_rijks
+    eps_255: 32
+    pass_order: pillow13
+train:
+  layers: 1-39
+  lambda: {calibrate: 0.25}

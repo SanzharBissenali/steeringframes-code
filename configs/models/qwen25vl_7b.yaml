@@ -1,0 +1,20 @@
+# Qwen2.5-VL-7B-Instruct: the paper's reference image model.
+name: qwen25vl_7b
+hf_id: Qwen/Qwen2.5-VL-7B-Instruct
+revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+modality: image
+env: tf4
+n_layers: 28
+hidden_size: 3584
+canvas_px: 448
+frame_px: 28            # 448 px -> 16 x 16 = 256 image tokens of 28 px; the frame is the outer 60 of them
+dtype: bfloat16
+extra:
+  image_tokens: 256
+  patch_px: 14
+  merge: 2
+  # The model's generation_config sets repetition_penalty 1.05; it stays active under greedy decoding.
+  repetition_penalty: 1.05
+  # Benchmark generation: batches of this many left-padded prompts in item order, torch.manual_seed(1000 * seed + b)
+  # before batch b (greedy replies depend on the batching through padding).
+  bench_batch_size: 32

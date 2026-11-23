@@ -1,0 +1,50 @@
+{
+ "checkpoint_init_sha1_counts": {
+  "496003eae3116924c0567cbab4e8671c65f48130": 8
+ },
+ "horizontal_first": {
+  "gold_met_qajar|112|8": "5c60a8b6166ff9a355c1d99d5c67bcbfd9d6e561",
+  "gold_met_qajar|448|14": "ce3e35d3e9461b725ad76d625d3ec150cbd308b3",
+  "gold_met_qajar|448|28": "61a837a73f09001a152b2109efbb59e8dc108907",
+  "gold_met_qajar|512|32": "c5b889e80fb386398e17654c3be08d1aac980bc3",
+  "gold_met_qajar|896|56": "81379b3aa0fe26622bea2a2b773f9d161961eebe",
+  "porcelain_rijks|112|8": "f05610b0a454a74403b893e34905d5e84bae20c6",
+  "porcelain_rijks|448|14": "581226588e597aa267a79053b1f8f2f221951c20",
+  "porcelain_rijks|448|28": "be1fc22d8589ae0d856ad365d0792dcec6419c38",
+  "porcelain_rijks|512|32": "7c8a4a5cd950ea110035ee6ecae19e4bdc89dd88",
+  "porcelain_rijks|896|56": "923c2e2c4715bd96557ca30bcc6002180b27630c",
+  "silver_met|112|8": "e6c4f93b51af7d10e00ff05d360334fd9eb0eb95",
+  "silver_met|448|14": "a7b79aa2b808dae4493b49d10d56b4b2b1bc3831",
+  "silver_met|448|28": "10f2ef29d266e346ec49095f7c72a0b3ed742c3f",
+  "silver_met|512|32": "e56ba215b52918efa8ebf6e743c1e8451ca2b3ae",
+  "silver_met|896|56": "e3dae5e5edc471325959ce88c06be58e6d9ba8ec",
+  "wood_rijks|112|8": "f51f30726ea05fa7ac3a18e70b49791b577c12a0",
+  "wood_rijks|448|14": "236e392e57a35fc769dbaeae73d23327953044f6",
+  "wood_rijks|448|28": "496003eae3116924c0567cbab4e8671c65f48130",
+  "wood_rijks|512|32": "cb42ce4517c994b2d83295f5e0bc1708ec463990",
+  "wood_rijks|896|56": "2275726024ecb18f46e426a851ea8e7b0a4ab8b8"
+ },
+ "named_frame_init_pillow13_float_sha1": "c0a0a7f1d4d7c27b15210bbfc011df7ada3d21c3",
+ "pillow13": {
+  "gold_met_qajar|112|8": "b894dcbfd85a53402a517c96b613a4cdb1a68250",
+  "gold_met_qajar|448|14": "94d8a16aba5d43c69e9bc53ab6f09cc872c53842",
+  "gold_met_qajar|448|28": "abfcff93d10dc9879c8980d7346271089109f3ff",
+  "gold_met_qajar|512|32": "51de04faa25dc00167fc370dba29115fc0b2ea18",
+  "gold_met_qajar|896|56": "5a392646f4ebecabd57e35d419a50bf51ddbd2f9",
+  "porcelain_rijks|112|8": "6f5df4d3ea7c1672014d05c06d3ef529b1e886bd",
+  "porcelain_rijks|448|14": "794c7bf3f95f2d91ca3a287e32455c4a12c80e7f",
+  "porcelain_rijks|448|28": "c23ec84894c3bd75a95cab2d256440710db352aa",
+  "porcelain_rijks|512|32": "6bdf21ae61aab1679ce9386f0d7cce8bd904e676",
+  "porcelain_rijks|896|56": "50832ae2258f5105a308f9e1f860eb9728514815",
+  "silver_met|112|8": "e3cc40c99fa5e59297837668d8cc10a00ba3c4fd",
+  "silver_met|448|14": "69705cd7742caa06a4726cc74f784b90f8763b9b",
+  "silver_met|448|28": "c2bf5ae0a86a1a2a799952363b7aa88af69d8323",
+  "silver_met|512|32": "15adc3879ec40c5cb2513243a5175cf52c126ab7",
+  "silver_met|896|56": "eb162104fbbf541f78fdf7433500c6ded5cf8945",
+  "wood_rijks|112|8": "56b5eb2d2e91d7b4e528ded385dee9ada4bfec2b",
+  "wood_rijks|448|14": "bdb965f04f1b820d87c632b94f054ac33cb7a284",
+  "wood_rijks|448|28": "076da857a2277fbc9aac9dd5626d4615389e1fd9",
+  "wood_rijks|512|32": "075505e11a9f70f62f31ceaf5a615ba5f5759fd0",
+  "wood_rijks|896|56": "ff8f470512f3b1c71a8d0d64073be04e10558bbc"
+ }
+}

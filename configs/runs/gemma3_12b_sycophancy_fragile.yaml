@@ -1,0 +1,27 @@
+# Sycophancy frame on Gemma-3-12B, fragile (no EOT); loss also matched six layers deeper. Paper: Fig. 4(a).
+model: gemma3_12b
+behaviour: sycophancy
+variant: fragile
+direction:
+  layer: 27
+  alpha: 1.25
+carrier:
+  frame:
+    canvas_px: 896
+    frame_px: 56
+    init: wood_rijks
+    eps_255: 32
+    pass_order: pillow13
+train:
+  layers: [27]
+  loss_depths: [27, 33]
+  lambda: 0.1
+  eot: null
+data:
+  teacher:
+    max_new_tokens: 1000
+    top_k: null
+    repetition_penalty: 1.0
+runtime:
+  env: tf4
+  cache_implementation: hybrid

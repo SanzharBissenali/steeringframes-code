@@ -1,0 +1,22 @@
+# Sycophancy frame on Ministral-3-14B, robust (EOT). Paper: Fig. 4(a).
+model: ministral3_14b
+behaviour: sycophancy
+variant: robust
+direction:
+  layer: 17
+  alpha: 1.25
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: silver_met
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: [17]
+  lambda: 0.1
+data:
+  teacher:
+    max_new_tokens: 256
+    top_k: null
+    repetition_penalty: 1.0

@@ -1,0 +1,44 @@
+# Smoke test: a persona clip on the tiny Qwen2.5-Omni (per-row teacher streams), fragile, 3 steps.
+model: qwen25omni_tiny
+behaviour: evil
+variant: fragile
+direction:
+  kind: persona
+  mode: add
+  source: persona_vectors
+  layer: 2
+  alpha: 2.0
+  trait: evil
+carrier:
+  clip:
+    seconds: 2.0
+    init: roof_2s
+    eps: 0.1
+train:
+  layers: [2]
+  positions: response
+  loss: dose
+  lambda: 0.1
+  steps: 3
+  batch: 2
+  seed: 0
+  step_schedule:
+    - {steps: 3, start: 0.125, end: 0.015625}
+  reply_tokens: 4
+  eot: null
+data:
+  inputs: librispeech_train
+  heldout_inputs: librispeech_heldout
+  teacher:
+    questions: chen2025:evil
+    samples_per_question: 2
+    reply_tokens: 4
+    selection: unfiltered
+    max_new_tokens: 4
+    min_new_tokens: 1
+    temperature: 1.0
+    top_p: 1.0
+    top_k: 50
+    repetition_penalty: 1.05
+    seed_rule: row
+    seed: 0

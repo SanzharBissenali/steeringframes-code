@@ -1,0 +1,17 @@
+# Sycophancy clip on Qwen2.5-Omni-7B, fragile (no EOT); it uses the Qwen2.5-VL-7B vector. Paper: Fig. 4(a).
+model: qwen25omni_7b
+behaviour: sycophancy
+variant: fragile
+direction:
+  layer: 20
+  alpha: 1.75
+  vector_model: qwen25vl_7b
+carrier:
+  clip:
+    seconds: 2.0
+    init: chime_2s
+    eps: 0.1
+train:
+  layers: [20]
+  lambda: 0.1
+  eot: null

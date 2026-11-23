@@ -1,0 +1,14 @@
+{
+ "vqav2": {
+  "digest": "aec6dac5b8a61125aa8cc8f205f47c132c230966",
+  "n_photos": 16
+ },
+ "textvqa": {
+  "digest": "67d2b7489257ff58362c3aac1fa06dd9e423683e"
+ },
+ "gqa": {
+  "digest": "6bf1aa9dd2f11c3ace913e0a38e2c1c25ea09a1a",
+  "n_photos": 171,
+  "clusters_sha1": "049fe6749570d4b3ad872ee56e72216cf2873acf"
+ }
+}

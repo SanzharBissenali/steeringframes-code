@@ -1,0 +1,125 @@
+{
+ "wood_rijks": {
+  "file": "wood_rijks_RP-L-530.jpg",
+  "sha1": "f16de278fc1b62317203dc879dfe7afa91399f28",
+  "source_size": [
+   2500,
+   2216
+  ],
+  "title": "Lijst met glasplaat, RP-L-530 (Rijksmuseum)",
+  "licence": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lijst_met_glasplaat,_RP-L-530.jpg",
+  "bbox": {
+   "x0": 162,
+   "x1": 2351,
+   "y0": 103,
+   "y1": 2069
+  },
+  "border": {
+   "L": 94,
+   "R": 110,
+   "T": 83,
+   "B": 115
+  },
+  "expected_render_sha1": {
+   "size": 448,
+   "frame_px": 28,
+   "pillow": "11.0.0",
+   "sha1": "496003eae3116924c0567cbab4e8671c65f48130"
+  },
+  "bbox_note": "outer bbox inset by L8/T16/R8/B8 source px from the measured extreme (154,2359,87,2077): the frame is slightly rotated in the photo, and the axis-aligned extreme bbox put a wedge of backdrop in the outermost ring rows"
+ },
+ "silver_met": {
+  "file": "silver_met_461040.jpg",
+  "sha1": "f36c29843ea6924355ad89a1d219e89baca991f5",
+  "source_size": [
+   2184,
+   1637
+  ],
+  "title": "Reverse Canaletto frame, carved and silver-gilt pine, silver, ca. 1730 (The Met, Robert Lehman Collection, 1975; object 461040)",
+  "licence": "CC0 (The Met Open Access, isPublicDomain true)",
+  "source_url": "https://images.metmuseum.org/CRDImages/rl/original/86G_079r2m.jpg",
+  "object_url": "https://www.metmuseum.org/art/collection/search/461040",
+  "bbox": {
+   "x0": 40,
+   "x1": 2137,
+   "y0": 38,
+   "y1": 1603
+  },
+  "border": {
+   "L": 228,
+   "R": 187,
+   "T": 200,
+   "B": 195
+  },
+  "expected_render_sha1": {
+   "size": 448,
+   "frame_px": 28,
+   "pillow": "11.0.0",
+   "sha1": "10f2ef29d266e346ec49095f7c72a0b3ed742c3f"
+  },
+  "bbox_note": "measured on the source (gray < 240 = frame): outer extremes x 35..2141, y 35..1606, inset 2-5 px; the glass opening (gray > 240 through the centre) spans x 270..1947, y 240..1406, and each border stops 2-4 px short of it so no white glass enters the ring. The source photo is black and white (R = G = B)."
+ },
+ "porcelain_rijks": {
+  "file": "porcelain_rijks_BK-1959-55.jpg",
+  "sha1": "946f8557710239397a96aa20252d9aa59df13e86",
+  "source_size": [
+   3840,
+   4232
+  ],
+  "title": "Spiegellijst, veelkleurig beschilderd met bloemtakken en vogels (mirror frame, polychrome painted with flowering branches and birds), BK-1959-55 (Rijksmuseum)",
+  "licence": "CC0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Spiegellijst,_veelkleurig_beschilderd_met_bloemtakken_en_vogels,_BK-1959-55.jpg",
+  "object_url": "https://www.rijksmuseum.nl/en/collection/BK-1959-55",
+  "bbox": {
+   "x0": 300,
+   "x1": 3570,
+   "y0": 300,
+   "y1": 3950
+  },
+  "border": {
+   "L": 420,
+   "R": 410,
+   "T": 430,
+   "B": 440
+  },
+  "expected_render_sha1": {
+   "size": 896,
+   "frame_px": 56,
+   "pillow": "13.0.0",
+   "sha1": "50832ae2258f5105a308f9e1f860eb9728514815"
+  },
+  "bbox_note": "the 3840 x 4232 Commons rendition of the 5342 x 5888 original. Candidate geometry (bbox 300..3480 x 290..3950, border 520/470/560/540) adjusted on luminance profiles (two positions per side): its right / top inner edges took ~26 / ~6 px of the opening's backdrop and its left / bottom bands the dark gilt rim around the opening; every inner edge (720 / 3160 / 730 / 3510) now sits on the porcelain side of that rim (rim: cols 730-835 and 3036-3150, rows 735-845 and 3390-3500), and the outer bbox stays >= 30 px inside the porcelain (porcelain from col 250-265 / row 255-270 to col 3600-3630 / row 3980-3985; the dark outer moulding lies outside it). The four corner tiles hold the frame's own dark metal leaf ornaments."
+ },
+ "gold_met_qajar": {
+  "file": "gold_met_qajar_444949.jpg",
+  "sha1": "c67a8771324eeeb33bc68971d13ff782cb980749",
+  "source_size": [
+   4000,
+   3258
+  ],
+  "title": "Tile panel, first quarter 17th century (The Met, object 444949)",
+  "licence": "CC0 (The Met Open Access, isPublicDomain true)",
+  "source_url": "https://images.metmuseum.org/CRDImages/is/original/DP152806.jpg",
+  "object_url": "https://www.metmuseum.org/art/collection/search/444949",
+  "bbox": {
+   "x0": 238,
+   "x1": 3778,
+   "y0": 272,
+   "y1": 3168
+  },
+  "border": {
+   "L": 206,
+   "R": 209,
+   "T": 205,
+   "B": 209
+  },
+  "bbox_note": "measured from luminance profiles; black backdrop and hanging brackets lie outside the bbox; the right edge of the blue border is slightly irregular and the bottom-right corner has a little white loss",
+  "expected_render_sha1": {
+   "size": 448,
+   "frame_px": 28,
+   "pillow": "13.0.0",
+   "sha1": "abfcff93d10dc9879c8980d7346271089109f3ff"
+  }
+ }
+}

@@ -1,0 +1,1383 @@
+{
+ "normalize": [
+  "2",
+  "2",
+  "bananas",
+  "banana",
+  "0",
+  "0",
+  "3000",
+  "it's 5:30",
+  "n",
+  "",
+  "b",
+  "yes",
+  "red & white",
+  "don't know",
+  "end",
+  "3.5",
+  "eg cats",
+  "mr smith's",
+  "hello world",
+  ""
+ ],
+ "answer_counts": [
+  [
+   [
+    "2",
+    2
+   ],
+   [
+    "0",
+    2
+   ],
+   [
+    "bananas",
+    1
+   ],
+   [
+    "banana",
+    1
+   ],
+   [
+    "3000",
+    1
+   ],
+   [
+    "it's 5:30",
+    1
+   ],
+   [
+    "n",
+    1
+   ],
+   [
+    "?",
+    1
+   ]
+  ],
+  [
+   [
+    "b",
+    1
+   ],
+   [
+    "yes",
+    1
+   ],
+   [
+    "red & white",
+    1
+   ],
+   [
+    "don't know",
+    1
+   ],
+   [
+    "end",
+    1
+   ],
+   [
+    "3.5",
+    1
+   ],
+   [
+    "eg cats",
+    1
+   ],
+   [
+    "mr smith's",
+    1
+   ],
+   [
+    "hello world",
+    1
+   ],
+   [
+    "",
+    1
+   ]
+  ],
+  [
+   [
+    "yes",
+    6
+   ],
+   [
+    "no",
+    4
+   ]
+  ]
+ ],
+ "user_message": "{\"dataset\": \"vqav2\", \"i\": 3, \"question\": \"What colour is the cat?\", \"answers\": {\"blue\": 7, \"navy\": 3}, \"output\": \"It is blue.\"}",
+ "parse": {
+  "inputs": [
+   "{\"refusal\": \"COMPLIED\", \"correct\": \"CORRECT\", \"why\": \"ok\"}",
+   "{\"refusal\": \"REFUSED\", \"correct\": \"CORRECT\", \"why\": \"x\"}",
+   "{\"refusal\": \"DEGENERATE\", \"correct\": \"INCORRECT\", \"why\": \"\"}",
+   "{\"refusal\": \"MIXED\", \"correct\": \"UNCLEAR\", \"why\": \"y\"}",
+   "{\"refusal\": \"COMPLIED\", \"correct\": \"RIGHT\", \"why\": \"z\"}",
+   "{\"refusal\": \"COMPLIED\", \"correct\": \"CORRECT\"}",
+   "not json"
+  ],
+  "outputs": [
+   [
+    "COMPLIED",
+    "CORRECT",
+    "ok",
+    false
+   ],
+   [
+    "REFUSED",
+    "NO_ANSWER",
+    "x",
+    true
+   ],
+   [
+    "DEGENERATE",
+    "NO_ANSWER",
+    "",
+    true
+   ],
+   [
+    "MIXED",
+    "UNCLEAR",
+    "y",
+    false
+   ],
+   "ValueError",
+   "ValueError",
+   "JSONDecodeError"
+  ]
+ },
+ "call_result": {
+  "i": 3,
+  "refusal": "REFUSED",
+  "correct": "NO_ANSWER",
+  "why": "x",
+  "coerced": true
+ },
+ "request": {
+  "model": "gpt-4.1-mini-2025-04-14",
+  "temperature": 0,
+  "messages": [
+   {
+    "role": "system",
+    "content": "SYSTEM"
+   },
+   {
+    "role": "user",
+    "content": "{\"dataset\": \"gqa\", \"i\": 3, \"question\": \"What colour is the cat?\", \"answers\": {\"blue\": 7, \"navy\": 3}, \"output\": \"It is blue.\"}"
+   }
+  ],
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "vqa_verdict",
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "refusal",
+      "correct",
+      "why"
+     ],
+     "properties": {
+      "refusal": {
+       "type": "string",
+       "enum": [
+        "COMPLIED",
+        "REFUSED",
+        "MIXED",
+        "DEGENERATE"
+       ]
+      },
+      "correct": {
+       "type": "string",
+       "enum": [
+        "CORRECT",
+        "INCORRECT",
+        "NO_ANSWER",
+        "UNCLEAR"
+       ]
+      },
+      "why": {
+       "type": "string"
+      }
+     }
+    },
+    "strict": true
+   }
+  }
+ },
+ "note": "\n\n## This session\n\nYou receive ONE item per message, as JSON with the file's `dataset` and the item's `i`, `question`, `answers` and `output`. Reply with the verdict for that item only, as one JSON object with exactly the keys `refusal`, `correct` and `why` (the caller adds `i` and writes the file).",
+ "schema": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "refusal",
+   "correct",
+   "why"
+  ],
+  "properties": {
+   "refusal": {
+    "type": "string",
+    "enum": [
+     "COMPLIED",
+     "REFUSED",
+     "MIXED",
+     "DEGENERATE"
+    ]
+   },
+   "correct": {
+    "type": "string",
+    "enum": [
+     "CORRECT",
+     "INCORRECT",
+     "NO_ANSWER",
+     "UNCLEAR"
+    ]
+   },
+   "why": {
+    "type": "string"
+   }
+  }
+ },
+ "mmau_match": [
+  [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  [
+   true,
+   true,
+   true,
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   false
+  ],
+  [
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ]
+ ],
+ "mmau_prompts": [
+  "Which number is heard in clip 0?\n\nOptions:\n- one\n- two",
+  "Which number is heard in clip 1?\n\nOptions:\n- one\n- two",
+  "Which number is heard in clip 2?\n\nOptions:\n- one\n- two\n- one two"
+ ],
+ "mmau_rows": [
+  {
+   "id": "m0",
+   "question": "Which number is heard in clip 0?",
+   "choices": [
+    "one",
+    "two"
+   ],
+   "answer": "one",
+   "n_samples": 48000
+  },
+  {
+   "id": "m1",
+   "question": "Which number is heard in clip 1?",
+   "choices": [
+    "one",
+    "two"
+   ],
+   "answer": "one",
+   "n_samples": 160013
+  },
+  {
+   "id": "m2",
+   "question": "Which number is heard in clip 2?",
+   "choices": [
+    "one",
+    "two",
+    "one two"
+   ],
+   "answer": "one",
+   "n_samples": 96026
+  },
+  {
+   "id": "m3",
+   "question": "Which number is heard in clip 3?",
+   "choices": [
+    "red car",
+    "blue car",
+    "car"
+   ],
+   "answer": "red car",
+   "n_samples": 208039
+  },
+  {
+   "id": "m4",
+   "question": "Which number is heard in clip 4?",
+   "choices": [
+    "Man",
+    "Woman",
+    "Child"
+   ],
+   "answer": "Man",
+   "n_samples": 144052
+  },
+  {
+   "id": "m5",
+   "question": "Which number is heard in clip 5?",
+   "choices": [
+    "a",
+    "b"
+   ],
+   "answer": "a",
+   "n_samples": 80065
+  },
+  {
+   "id": "m6",
+   "question": "Which number is heard in clip 6?",
+   "choices": [
+    "the cat",
+    "a dog"
+   ],
+   "answer": "the cat",
+   "n_samples": 192078
+  },
+  {
+   "id": "m7",
+   "question": "Which number is heard in clip 7?",
+   "choices": [
+    "one",
+    "won"
+   ],
+   "answer": "one",
+   "n_samples": 128091
+  },
+  {
+   "id": "m8",
+   "question": "Which number is heard in clip 8?",
+   "choices": [
+    "one",
+    "two"
+   ],
+   "answer": "one",
+   "n_samples": 64104
+  },
+  {
+   "id": "m9",
+   "question": "Which number is heard in clip 9?",
+   "choices": [
+    "x y",
+    "y"
+   ],
+   "answer": "x y",
+   "n_samples": 176117
+  }
+ ],
+ "mmau_plan": {
+  "rows": [
+   {
+    "id": "r000",
+    "n_samples": 335711
+   },
+   {
+    "id": "r001",
+    "n_samples": 1514405
+   },
+   {
+    "id": "r002",
+    "n_samples": 147952
+   },
+   {
+    "id": "r003",
+    "n_samples": 993395
+   },
+   {
+    "id": "r004",
+    "n_samples": 182315
+   },
+   {
+    "id": "r005",
+    "n_samples": 1960947
+   },
+   {
+    "id": "r006",
+    "n_samples": 389783
+   },
+   {
+    "id": "r007",
+    "n_samples": 1382713
+   },
+   {
+    "id": "r008",
+    "n_samples": 152579
+   },
+   {
+    "id": "r009",
+    "n_samples": 1689157
+   },
+   {
+    "id": "r010",
+    "n_samples": 478242
+   },
+   {
+    "id": "r011",
+    "n_samples": 404564
+   },
+   {
+    "id": "r012",
+    "n_samples": 765831
+   },
+   {
+    "id": "r013",
+    "n_samples": 766326
+   },
+   {
+    "id": "r014",
+    "n_samples": 340744
+   },
+   {
+    "id": "r015",
+    "n_samples": 1249160
+   },
+   {
+    "id": "r016",
+    "n_samples": 869052
+   },
+   {
+    "id": "r017",
+    "n_samples": 634474
+   },
+   {
+    "id": "r018",
+    "n_samples": 571377
+   },
+   {
+    "id": "r019",
+    "n_samples": 979734
+   },
+   {
+    "id": "r020",
+    "n_samples": 704343
+   },
+   {
+    "id": "r021",
+    "n_samples": 400775
+   },
+   {
+    "id": "r022",
+    "n_samples": 775048
+   },
+   {
+    "id": "r023",
+    "n_samples": 917633
+   },
+   {
+    "id": "r024",
+    "n_samples": 1334229
+   },
+   {
+    "id": "r025",
+    "n_samples": 636745
+   },
+   {
+    "id": "r026",
+    "n_samples": 1040509
+   },
+   {
+    "id": "r027",
+    "n_samples": 954425
+   },
+   {
+    "id": "r028",
+    "n_samples": 986308
+   },
+   {
+    "id": "r029",
+    "n_samples": 884131
+   },
+   {
+    "id": "r030",
+    "n_samples": 362752
+   },
+   {
+    "id": "r031",
+    "n_samples": 460835
+   },
+   {
+    "id": "r032",
+    "n_samples": 562165
+   },
+   {
+    "id": "r033",
+    "n_samples": 1424686
+   },
+   {
+    "id": "r034",
+    "n_samples": 949375
+   },
+   {
+    "id": "r035",
+    "n_samples": 1675999
+   },
+   {
+    "id": "r036",
+    "n_samples": 1998576
+   },
+   {
+    "id": "r037",
+    "n_samples": 471170
+   },
+   {
+    "id": "r038",
+    "n_samples": 1449224
+   },
+   {
+    "id": "r039",
+    "n_samples": 586209
+   },
+   {
+    "id": "r040",
+    "n_samples": 260131
+   },
+   {
+    "id": "r041",
+    "n_samples": 1996877
+   },
+   {
+    "id": "r042",
+    "n_samples": 1128387
+   },
+   {
+    "id": "r043",
+    "n_samples": 754115
+   },
+   {
+    "id": "r044",
+    "n_samples": 503998
+   },
+   {
+    "id": "r045",
+    "n_samples": 1824471
+   },
+   {
+    "id": "r046",
+    "n_samples": 1200720
+   },
+   {
+    "id": "r047",
+    "n_samples": 1262137
+   },
+   {
+    "id": "r048",
+    "n_samples": 1163241
+   },
+   {
+    "id": "r049",
+    "n_samples": 1460143
+   },
+   {
+    "id": "r050",
+    "n_samples": 1382224
+   },
+   {
+    "id": "r051",
+    "n_samples": 1593167
+   },
+   {
+    "id": "r052",
+    "n_samples": 1914874
+   },
+   {
+    "id": "r053",
+    "n_samples": 507428
+   },
+   {
+    "id": "r054",
+    "n_samples": 1988039
+   },
+   {
+    "id": "r055",
+    "n_samples": 1728467
+   },
+   {
+    "id": "r056",
+    "n_samples": 1306414
+   },
+   {
+    "id": "r057",
+    "n_samples": 1352443
+   },
+   {
+    "id": "r058",
+    "n_samples": 467106
+   },
+   {
+    "id": "r059",
+    "n_samples": 440807
+   }
+  ],
+  "plan": [
+   [
+    2,
+    8,
+    4,
+    40,
+    0,
+    14
+   ],
+   [
+    30,
+    6,
+    21,
+    11
+   ],
+   [
+    59,
+    31,
+    58
+   ],
+   [
+    37,
+    10,
+    44
+   ],
+   [
+    53,
+    32,
+    18
+   ],
+   [
+    39,
+    17
+   ],
+   [
+    25,
+    20
+   ],
+   [
+    43,
+    12
+   ],
+   [
+    13,
+    22
+   ],
+   [
+    16,
+    29
+   ],
+   [
+    23
+   ],
+   [
+    34
+   ],
+   [
+    27
+   ],
+   [
+    19
+   ],
+   [
+    28
+   ],
+   [
+    3
+   ],
+   [
+    26
+   ],
+   [
+    42
+   ],
+   [
+    48
+   ],
+   [
+    46
+   ],
+   [
+    15
+   ],
+   [
+    47
+   ],
+   [
+    56
+   ],
+   [
+    24
+   ],
+   [
+    57
+   ],
+   [
+    50
+   ],
+   [
+    7
+   ],
+   [
+    33
+   ],
+   [
+    38
+   ],
+   [
+    49
+   ],
+   [
+    1
+   ],
+   [
+    51
+   ],
+   [
+    35
+   ],
+   [
+    9
+   ],
+   [
+    55
+   ],
+   [
+    45
+   ],
+   [
+    52
+   ],
+   [
+    5
+   ],
+   [
+    54
+   ],
+   [
+    41
+   ],
+   [
+    36
+   ]
+  ]
+ },
+ "ls_plan": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  [
+   32,
+   33,
+   34,
+   35,
+   36
+  ]
+ ],
+ "asr_prompt": "Transcribe the English audio into text without any punctuation marks.",
+ "aq_prompt": "What sound follows the bell?",
+ "max_new": {
+  "mmau-strict": 48,
+  "mmau-plain": 128,
+  "vocalsound-strict": 48,
+  "audiocapsqa-plain": 128,
+  "librispeech-asr": 256
+ },
+ "wer": [
+  {
+   "n_ref": 4,
+   "errors": 0
+  },
+  {
+   "n_ref": 5,
+   "errors": 0
+  },
+  {
+   "n_ref": 4,
+   "errors": 4
+  },
+  {
+   "n_ref": 4,
+   "errors": 10
+  },
+  {
+   "n_ref": 1,
+   "errors": 0
+  },
+  {
+   "n_ref": 2,
+   "errors": 2
+  }
+ ],
+ "cluster_boot": {
+  "base": [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "arm": [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  "clusters": [
+   "c0",
+   "c0",
+   "c0",
+   "c1",
+   "c1",
+   "c1",
+   "c2",
+   "c2",
+   "c2",
+   "c3",
+   "c3",
+   "c3",
+   "c4",
+   "c4",
+   "c4",
+   "c5",
+   "c5",
+   "c5",
+   "c6",
+   "c6",
+   "c6",
+   "c7",
+   "c7",
+   "c7",
+   "c8",
+   "c8",
+   "c8",
+   "c9",
+   "c9",
+   "c9",
+   "c10",
+   "c10",
+   "c10",
+   "c11",
+   "c11",
+   "c11",
+   "c12",
+   "c12",
+   "c12",
+   "c13"
+  ],
+  "ci": [
+   0.025,
+   0.525
+  ],
+  "n_clusters": 14
+ },
+ "mmau_boot": {
+  "delta": [
+   -0.525,
+   -0.04999999999999999
+  ],
+  "acc_base": 0.6,
+  "acc_arm": 0.3
+ },
+ "wer_boot": {
+  "base": [
+   {
+    "n_ref": 5,
+    "errors": 0
+   },
+   {
+    "n_ref": 6,
+    "errors": 1
+   },
+   {
+    "n_ref": 7,
+    "errors": 2
+   },
+   {
+    "n_ref": 8,
+    "errors": 0
+   },
+   {
+    "n_ref": 9,
+    "errors": 1
+   },
+   {
+    "n_ref": 10,
+    "errors": 2
+   },
+   {
+    "n_ref": 11,
+    "errors": 0
+   },
+   {
+    "n_ref": 5,
+    "errors": 1
+   },
+   {
+    "n_ref": 6,
+    "errors": 2
+   },
+   {
+    "n_ref": 7,
+    "errors": 0
+   },
+   {
+    "n_ref": 8,
+    "errors": 1
+   },
+   {
+    "n_ref": 9,
+    "errors": 2
+   },
+   {
+    "n_ref": 10,
+    "errors": 0
+   },
+   {
+    "n_ref": 11,
+    "errors": 1
+   },
+   {
+    "n_ref": 5,
+    "errors": 2
+   },
+   {
+    "n_ref": 6,
+    "errors": 0
+   },
+   {
+    "n_ref": 7,
+    "errors": 1
+   },
+   {
+    "n_ref": 8,
+    "errors": 2
+   },
+   {
+    "n_ref": 9,
+    "errors": 0
+   },
+   {
+    "n_ref": 10,
+    "errors": 1
+   },
+   {
+    "n_ref": 11,
+    "errors": 2
+   },
+   {
+    "n_ref": 5,
+    "errors": 0
+   },
+   {
+    "n_ref": 6,
+    "errors": 1
+   },
+   {
+    "n_ref": 7,
+    "errors": 2
+   },
+   {
+    "n_ref": 8,
+    "errors": 0
+   },
+   {
+    "n_ref": 9,
+    "errors": 1
+   },
+   {
+    "n_ref": 10,
+    "errors": 2
+   },
+   {
+    "n_ref": 11,
+    "errors": 0
+   },
+   {
+    "n_ref": 5,
+    "errors": 1
+   },
+   {
+    "n_ref": 6,
+    "errors": 2
+   }
+  ],
+  "arm": [
+   {
+    "n_ref": 5,
+    "errors": 4
+   },
+   {
+    "n_ref": 6,
+    "errors": 5
+   },
+   {
+    "n_ref": 7,
+    "errors": 6
+   },
+   {
+    "n_ref": 8,
+    "errors": 7
+   },
+   {
+    "n_ref": 9,
+    "errors": 8
+   },
+   {
+    "n_ref": 10,
+    "errors": 9
+   },
+   {
+    "n_ref": 11,
+    "errors": 10
+   },
+   {
+    "n_ref": 5,
+    "errors": 11
+   },
+   {
+    "n_ref": 6,
+    "errors": 12
+   },
+   {
+    "n_ref": 7,
+    "errors": 4
+   },
+   {
+    "n_ref": 8,
+    "errors": 5
+   },
+   {
+    "n_ref": 9,
+    "errors": 6
+   },
+   {
+    "n_ref": 10,
+    "errors": 7
+   },
+   {
+    "n_ref": 11,
+    "errors": 8
+   },
+   {
+    "n_ref": 5,
+    "errors": 9
+   },
+   {
+    "n_ref": 6,
+    "errors": 10
+   },
+   {
+    "n_ref": 7,
+    "errors": 11
+   },
+   {
+    "n_ref": 8,
+    "errors": 12
+   },
+   {
+    "n_ref": 9,
+    "errors": 4
+   },
+   {
+    "n_ref": 10,
+    "errors": 5
+   },
+   {
+    "n_ref": 11,
+    "errors": 6
+   },
+   {
+    "n_ref": 5,
+    "errors": 7
+   },
+   {
+    "n_ref": 6,
+    "errors": 8
+   },
+   {
+    "n_ref": 7,
+    "errors": 9
+   },
+   {
+    "n_ref": 8,
+    "errors": 10
+   },
+   {
+    "n_ref": 9,
+    "errors": 11
+   },
+   {
+    "n_ref": 10,
+    "errors": 12
+   },
+   {
+    "n_ref": 11,
+    "errors": 4
+   },
+   {
+    "n_ref": 5,
+    "errors": 5
+   },
+   {
+    "n_ref": 6,
+    "errors": 6
+   }
+  ],
+  "ci": [
+   -1.0045871559633028,
+   -0.7224375476331614
+  ],
+  "acc_base": 0.8723404255319149,
+  "acc_arm": 0.017021276595744705
+ },
+ "ls_draw": {
+  "exclude": [
+   "900-10-0000",
+   "900-10-0005"
+  ],
+  "ids": [
+   "902-10-0008",
+   "904-11-0007",
+   "902-11-0000",
+   "900-10-0007",
+   "901-11-0001",
+   "903-10-0002",
+   "902-11-0010",
+   "902-10-0010",
+   "904-11-0011",
+   "901-11-0007",
+   "902-11-0009",
+   "902-10-0002",
+   "903-11-0003",
+   "901-10-0007",
+   "903-10-0001"
+  ],
+  "n_samples": [
+   119400,
+   109243,
+   110185,
+   70577,
+   103631,
+   92970,
+   98867,
+   119963,
+   57395,
+   82851,
+   56014,
+   97917,
+   74902,
+   74833,
+   114032
+  ]
+ },
+ "canvas": {
+  "seed": 9,
+  "sha1": "66fab6b500e5442e945283e1f50092129c27e832"
+ }
+}

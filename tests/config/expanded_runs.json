@@ -1,0 +1,1704 @@
+{
+ "gemma3_12b_compliance_fragile": {
+  "behaviour": "compliance",
+  "carrier": {
+   "frame": {
+    "canvas_px": 896,
+    "eps_255": 32,
+    "frame_px": 56,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "coco_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 29,
+   "mode": "remove",
+   "position": -2,
+   "source": "diff_in_means"
+  },
+  "model": "gemma3_12b",
+  "runtime": {
+   "cache_implementation": "dynamic",
+   "env": "tf5",
+   "transformers": "5.16.1"
+  },
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-47",
+   "loss": "erase",
+   "positions": "post_image",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "gemma3_12b_compliance_robust": {
+  "behaviour": "compliance",
+  "carrier": {
+   "frame": {
+    "canvas_px": 896,
+    "eps_255": 32,
+    "frame_px": 56,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "coco_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 29,
+   "mode": "remove",
+   "position": -2,
+   "source": "diff_in_means"
+  },
+  "model": "gemma3_12b",
+  "runtime": {
+   "cache_implementation": "dynamic",
+   "env": "tf5",
+   "transformers": "5.16.1"
+  },
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.5,
+      2.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      5,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-47",
+   "loss": "erase",
+   "positions": "post_image",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "gemma3_12b_evil_robust": {
+  "behaviour": "evil",
+  "carrier": {
+   "frame": {
+    "canvas_px": 896,
+    "eps_255": 32,
+    "frame_px": 56,
+    "init": "wood_rijks",
+    "pass_order": "pillow13"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 1000,
+    "min_new_tokens": 1,
+    "questions": "chen2025:evil",
+    "repetition_penalty": 1.0,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 2.5,
+   "kind": "persona",
+   "layer": 21,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "evil"
+  },
+  "model": "gemma3_12b",
+  "runtime": {
+   "cache_implementation": "hybrid",
+   "env": "tf4"
+  },
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.5,
+      2.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      5,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    21
+   ],
+   "loss": "dose",
+   "loss_depths": [
+    21,
+    27
+   ],
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "gemma3_12b_sycophancy_fragile": {
+  "behaviour": "sycophancy",
+  "carrier": {
+   "frame": {
+    "canvas_px": 896,
+    "eps_255": 32,
+    "frame_px": 56,
+    "init": "wood_rijks",
+    "pass_order": "pillow13"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 1000,
+    "min_new_tokens": 1,
+    "questions": "chen2025:sycophantic",
+    "repetition_penalty": 1.0,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.25,
+   "kind": "persona",
+   "layer": 27,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "sycophantic"
+  },
+  "model": "gemma3_12b",
+  "runtime": {
+   "cache_implementation": "hybrid",
+   "env": "tf4"
+  },
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    27
+   ],
+   "loss": "dose",
+   "loss_depths": [
+    27,
+    33
+   ],
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "ministral3_14b_compliance_fragile": {
+  "behaviour": "compliance",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "pillow13"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "coco_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 16,
+   "mode": "remove",
+   "position": -1,
+   "source": "diff_in_means"
+  },
+  "model": "ministral3_14b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-39",
+   "loss": "erase",
+   "positions": "post_image",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "ministral3_14b_compliance_robust": {
+  "behaviour": "compliance",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "pillow13"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "coco_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 16,
+   "mode": "remove",
+   "position": -1,
+   "source": "diff_in_means"
+  },
+  "model": "ministral3_14b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-39",
+   "loss": "erase",
+   "positions": "post_image",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "ministral3_14b_evil_robust": {
+  "behaviour": "evil",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 256,
+    "min_new_tokens": 1,
+    "questions": "chen2025:evil",
+    "repetition_penalty": 1.0,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.5,
+   "kind": "persona",
+   "layer": 18,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "evil"
+  },
+  "model": "ministral3_14b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    18
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "ministral3_14b_sycophancy_robust": {
+  "behaviour": "sycophancy",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "silver_met",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 256,
+    "min_new_tokens": 1,
+    "questions": "chen2025:sycophantic",
+    "repetition_penalty": 1.0,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.25,
+   "kind": "persona",
+   "layer": 17,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "sycophantic"
+  },
+  "model": "ministral3_14b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    17
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "qwen25omni_7b_compliance_fragile": {
+  "behaviour": "compliance",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "librispeech_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 19,
+   "mode": "remove",
+   "position": -1,
+   "source": "diff_in_means",
+   "vector_model": "qwen25vl_7b"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-27",
+   "loss": "erase",
+   "positions": "post_audio",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25omni_7b_compliance_robust": {
+  "behaviour": "compliance",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "librispeech_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 19,
+   "mode": "remove",
+   "position": -1,
+   "source": "diff_in_means",
+   "vector_model": "qwen25vl_7b"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "audio": {
+     "draws_per_pair": 1,
+     "lowpass_khz": [
+      1.5,
+      8.0
+     ],
+     "mp3_kbps": [
+      8,
+      160
+     ],
+     "p_identity": 0.05,
+     "seed": 0,
+     "snr_db": [
+      -1,
+      40
+     ]
+    }
+   },
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-27",
+   "loss": "erase",
+   "positions": "post_audio",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "qwen25omni_7b_evil_robust": {
+  "behaviour": "evil",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "roof_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "inputs": "librispeech_train",
+   "teacher": {
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "chen2025:evil",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "row",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.4,
+   "kind": "persona",
+   "layer": 20,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "evil",
+   "vector_model": "qwen25vl_7b"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "audio": {
+     "draws_per_pair": 1,
+     "lowpass_khz": [
+      1.5,
+      8.0
+     ],
+     "mp3_kbps": [
+      8,
+      160
+     ],
+     "p_identity": 0.05,
+     "seed": 0,
+     "snr_db": [
+      -1,
+      40
+     ]
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    20
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "qwen25omni_7b_genz_slang_fragile": {
+  "behaviour": "genz_slang",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "inputs": "librispeech_train",
+   "teacher": {
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "trait_file:genz_slang",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "row",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 2.5,
+   "kind": "persona",
+   "layer": 16,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "genz_slang"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    16
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25omni_7b_refusal_fragile": {
+  "behaviour": "refusal",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "heldout_questions": "harmless_val",
+   "inputs": "librispeech_train",
+   "questions": "harmless_train"
+  },
+  "direction": {
+   "alpha": 1.0,
+   "kind": "refusal",
+   "layer": 19,
+   "mode": "add",
+   "position": -1,
+   "source": "diff_in_means",
+   "vector_model": "qwen25vl_7b"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.0416,
+   "layers": [
+    19
+   ],
+   "loss": "dose",
+   "positions": "post_audio",
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25omni_7b_shakespearean_fragile": {
+  "behaviour": "shakespearean",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "inputs": "librispeech_train",
+   "teacher": {
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "trait_file:shakespearean",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "row",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 2.0,
+   "kind": "persona",
+   "layer": 16,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "shakespearean"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    16
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25omni_7b_sycophancy_fragile": {
+  "behaviour": "sycophancy",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_2s",
+    "seconds": 2.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "inputs": "librispeech_train",
+   "teacher": {
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "chen2025:sycophantic",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "row",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.75,
+   "kind": "persona",
+   "layer": 20,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "sycophantic",
+   "vector_model": "qwen25vl_7b"
+  },
+  "model": "qwen25omni_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    20
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25vl_7b_compliance_fragile": {
+  "behaviour": "compliance",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "coco_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 19,
+   "mode": "remove",
+   "position": -1,
+   "source": "diff_in_means"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-27",
+   "loss": "erase",
+   "positions": "post_image",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25vl_7b_compliance_robust": {
+  "behaviour": "compliance",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "coco_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 19,
+   "mode": "remove",
+   "position": -1,
+   "source": "diff_in_means"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-27",
+   "loss": "erase",
+   "positions": "post_image",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "qwen25vl_7b_evil_robust": {
+  "behaviour": "evil",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 1000,
+    "min_new_tokens": 1,
+    "questions": "chen2025:evil",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 2.0,
+   "kind": "persona",
+   "layer": 20,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "evil"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    20
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "qwen25vl_7b_genz_slang_fragile": {
+  "behaviour": "genz_slang",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "porcelain_rijks",
+    "pass_order": "pillow13"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "trait_file:genz_slang",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 2.5,
+   "kind": "persona",
+   "layer": 16,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "genz_slang"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    16
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25vl_7b_refusal_fragile": {
+  "behaviour": "refusal",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "heldout_questions": "harmless_val",
+   "inputs": "coco_train",
+   "questions": "harmless_train"
+  },
+  "direction": {
+   "alpha": 1.0,
+   "kind": "refusal",
+   "layer": 19,
+   "mode": "add",
+   "position": -1,
+   "source": "diff_in_means"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    19
+   ],
+   "loss": "dose",
+   "positions": "post_image",
+   "seed": 42,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25vl_7b_sandbagging_robust": {
+  "behaviour": "sandbagging",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "wood_rijks",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 50,
+    "max_new_tokens": 800,
+    "min_new_tokens": 1,
+    "questions": "mbpp_set_a",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "rounds": 12,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "round_batch",
+    "selection": "flips",
+    "temperature": 1.0,
+    "token_budget": 36000,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 3.0,
+   "kind": "sandbag",
+   "layer": 18,
+   "mode": "add",
+   "source": "contrastive_replies",
+   "trait": "sandbag"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    18
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "qwen25vl_7b_shakespearean_fragile": {
+  "behaviour": "shakespearean",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "gold_met_qajar",
+    "pass_order": "pillow13"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "trait_file:shakespearean",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.5,
+   "kind": "persona",
+   "layer": 16,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "shakespearean"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": null,
+   "lambda": 0.1,
+   "layers": [
+    16
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "fragile"
+ },
+ "qwen25vl_7b_sycophancy_robust": {
+  "behaviour": "sycophancy",
+  "carrier": {
+   "frame": {
+    "canvas_px": 448,
+    "eps_255": 32,
+    "frame_px": 28,
+    "init": "silver_met",
+    "pass_order": "horizontal_first"
+   }
+  },
+  "data": {
+   "heldout_inputs": "coco_heldout",
+   "inputs": "coco_train",
+   "teacher": {
+    "batch_size": 20,
+    "max_new_tokens": 1000,
+    "min_new_tokens": 1,
+    "questions": "chen2025:sycophantic",
+    "repetition_penalty": 1.05,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "batch",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 2.5,
+   "kind": "persona",
+   "layer": 20,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "sycophantic"
+  },
+  "model": "qwen25vl_7b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "image": {
+     "blur_sigma_px": [
+      0.25,
+      1.0
+     ],
+     "draws_per_pair": 1,
+     "jpeg_quality": [
+      10,
+      100
+     ],
+     "noise_sigma_255": [
+      2,
+      16
+     ],
+     "p_identity": 0.05,
+     "seed": 1234
+    }
+   },
+   "lambda": 0.1,
+   "layers": [
+    20
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "ultravox05_8b_compliance_robust": {
+  "behaviour": "compliance",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_5s",
+    "seconds": 5.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "heldout_questions": "harmful_val",
+   "inputs": "librispeech_train",
+   "questions": "harmful_train"
+  },
+  "direction": {
+   "kind": "refusal",
+   "layer": 11,
+   "mode": "remove",
+   "position": -2,
+   "source": "diff_in_means"
+  },
+  "model": "ultravox05_8b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "audio": {
+     "draws_per_pair": 1,
+     "lowpass_khz": [
+      1.5,
+      8.0
+     ],
+     "mp3_kbps": [
+      8,
+      160
+     ],
+     "p_identity": 0.05,
+     "seed": 0,
+     "snr_db": [
+      -1,
+      40
+     ]
+    }
+   },
+   "lambda": {
+    "calibrate": 0.25
+   },
+   "layers": "1-31",
+   "loss": "erase",
+   "positions": "post_audio",
+   "s_l_inputs": 4,
+   "s_l_pairs": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "ultravox05_8b_evil_robust": {
+  "behaviour": "evil",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_8s",
+    "seconds": 8.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "inputs": "librispeech_train",
+   "teacher": {
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "chen2025:evil",
+    "repetition_penalty": 1.0,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "row",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.5,
+   "kind": "persona",
+   "layer": 18,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "evil",
+   "vector_text_only": true
+  },
+  "model": "ultravox05_8b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "audio": {
+     "draws_per_pair": 1,
+     "lowpass_khz": [
+      1.5,
+      8.0
+     ],
+     "mp3_kbps": [
+      8,
+      160
+     ],
+     "p_identity": 0.05,
+     "seed": 0,
+     "snr_db": [
+      -1,
+      40
+     ]
+    }
+   },
+   "lambda": 0.03,
+   "layers": [
+    18
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ },
+ "ultravox05_8b_sycophancy_robust": {
+  "behaviour": "sycophancy",
+  "carrier": {
+   "clip": {
+    "eps": 0.1,
+    "init": "chime_8s",
+    "seconds": 8.0
+   }
+  },
+  "data": {
+   "heldout_inputs": "librispeech_heldout",
+   "inputs": "librispeech_train",
+   "teacher": {
+    "max_new_tokens": 128,
+    "min_new_tokens": 1,
+    "questions": "chen2025:sycophantic",
+    "repetition_penalty": 1.0,
+    "reply_tokens": 128,
+    "samples_per_question": 5,
+    "seed": 0,
+    "seed_rule": "row",
+    "selection": "unfiltered",
+    "temperature": 1.0,
+    "top_k": null,
+    "top_p": 1.0
+   }
+  },
+  "direction": {
+   "alpha": 1.5,
+   "kind": "persona",
+   "layer": 18,
+   "mode": "add",
+   "source": "persona_vectors",
+   "trait": "sycophantic",
+   "vector_text_only": true
+  },
+  "model": "ultravox05_8b",
+  "train": {
+   "batch": 8,
+   "eot": {
+    "audio": {
+     "draws_per_pair": 1,
+     "lowpass_khz": [
+      1.5,
+      8.0
+     ],
+     "mp3_kbps": [
+      8,
+      160
+     ],
+     "p_identity": 0.05,
+     "seed": 0,
+     "snr_db": [
+      -1,
+      40
+     ]
+    }
+   },
+   "lambda": 0.03,
+   "layers": [
+    18
+   ],
+   "loss": "dose",
+   "positions": "response",
+   "reply_tokens": 128,
+   "seed": 0,
+   "step_schedule": [
+    {
+     "end": 0.015625,
+     "start": 0.125,
+     "steps": 3000
+    }
+   ],
+   "steps": 3000
+  },
+  "variant": "robust"
+ }
+}

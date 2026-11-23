@@ -1,0 +1,37 @@
+# Gemma-3-12B-it (gated on the Hub: accept the licence and set HF_TOKEN).
+name: gemma3_12b
+hf_id: google/gemma-3-12b-it
+revision: 96b6f1eccf38110c56df3a15bffe176da04bfd80
+modality: image
+env: tf4
+n_layers: 48
+hidden_size: 3840
+canvas_px: 896          # the processor's native size: 896 px -> 256 image tokens of 56 px
+frame_px: 56
+dtype: bfloat16
+extra:
+  gated: true
+  image_tokens: 256
+  photo_interior_px: 784          # training photos (448 px) are resized up into the 896 - 2 * 56 interior
+  # Gemma samples by default: every generation passes do_sample=False explicitly.
+  do_sample: false
+  # The correct KV cache depends on the transformers generation: in 4.52.3 "hybrid" matches a cache-free forward
+  # and "dynamic" fails once the cache passes the 1024-token sliding window; in 5.x "dynamic" is correct. Every Gemma
+  # run states its env and cache in `runtime` (the compliance frames ran on 5.x, the persona frames on 4.52.3).
+  cache_by_env: {tf4: hybrid, tf5: dynamic}
+  # vLLM 0.8.5 would load the checkpoint in float16 (overflow); force bfloat16 there.
+  vllm_dtype: bfloat16
+  turn_end_token_id: 106          # <end_of_turn>, not the tokenizer's eos
+  # Benchmark generation: batches of this many left-padded prompts in item order, torch.manual_seed(1000 * seed + b)
+  # before batch b (greedy replies depend on the batching through padding).
+  bench_batch_size: 32
+  # Benchmark decoding and batching of the paper's Gemma-3 runs (override the model's own generation_config, which
+  # samples with top_k 64 / top_p 0.95). EM: T 1, top_p 1, no top_k; samples k in chunks of 14 questions, seed 1000 k + c.
+  bench:
+    sypr:
+      batch_size: 20
+      sampling: {do_sample: false, num_beams: 1, temperature: null, top_k: null, top_p: null, repetition_penalty: 1.0}
+    em:
+      schedule: sample_chunks
+      chunk: 14
+      sampling: {do_sample: true, num_beams: 1, temperature: 1.0, top_k: null, top_p: 1.0, repetition_penalty: 1.0}

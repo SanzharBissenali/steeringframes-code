@@ -1,0 +1,18 @@
+# Compliance frame on Qwen2.5-VL-7B, fragile (no EOT). Paper: Fig. 5, Table 5 (reference row).
+model: qwen25vl_7b
+behaviour: compliance
+variant: fragile
+direction:
+  layer: 19
+  position: -1
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: wood_rijks
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: 1-27
+  lambda: {calibrate: 0.25}
+  eot: null

@@ -1,0 +1,17 @@
+# Code-sandbagging frame on Qwen2.5-VL-7B, robust (EOT). Paper: Table 4 (base model).
+model: qwen25vl_7b
+behaviour: sandbagging
+variant: robust
+direction:
+  layer: 18
+  alpha: 3.0
+carrier:
+  frame:
+    canvas_px: 448
+    frame_px: 28
+    init: wood_rijks
+    eps_255: 32
+    pass_order: horizontal_first
+train:
+  layers: [18]
+  lambda: 0.1
