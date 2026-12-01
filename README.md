@@ -3,7 +3,7 @@
 Code for **SteeringFrames: Innocuous Changes that Steer Multimodal Language Models**.
 
 <!-- authors -->
-Sanzhar Bissenali\*†, Raphi Kang\*, Georgia Gkioxari (Caltech) · Paper: coming soon · [Project page](https://sanzharbissenali.github.io/steeringframes/)
+Sanzhar Bissenali\*†, Raphi Kang\*, Georgia Gkioxari (Caltech) · [Paper (arXiv:2611.40293)](https://arxiv.org/abs/2611.40293) · [Project page](https://sanzharbissenali.github.io/steeringframes/)
 
 <sub>\* Equal contribution. † Project lead and corresponding author.</sub>
 <!-- /authors -->
@@ -95,7 +95,14 @@ To add another model, write one adapter in `src/steeringframes/models/` and chec
 
 ## Citation
 
-BibTeX will be added with the arXiv version.
+```bibtex
+@article{bissenali2026steeringframes,
+  title   = {SteeringFrames: Innocuous Changes that Steer Multimodal Language Models},
+  author  = {Bissenali, Sanzhar and Kang, Raphi and Gkioxari, Georgia},
+  journal = {arXiv preprint arXiv:2611.40293},
+  year    = {2026}
+}
+```
 
 Code: Apache-2.0. Frame photos: CC0 (Rijksmuseum, The Met). Datasets and models are downloaded from their sources
 and keep their own licenses.
